@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="天赋能力测试 · 职业深度版：10维天赋图谱 + 核心优势深度解读 + 职业发展指南">
+<title>天赋能力测试 · 职业深度版</title>
+<style>
+  :root{
+    --p1:#6c5ce7; --p2:#7b68ee; --p3:#9b8cff;
+    --bg1:#7b6cef; --bg2:#b9aef5; --bg3:#efeef8;
+    --ink:#1a1a1a; --sub:#999999; --line:#ece7f8;
+    --orange:#f5a623; --orange-t:#e8722d; --green:#27ae60; --blue:#3b6fe0;
+    --lv1:#e8722d; --lv2:#6c5ce7; --lv3:#b0b0b8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{height:100%}
+  body{
+    font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",-apple-system,sans-serif;
+    background:linear-gradient(168deg,var(--bg1) 0%,var(--bg2) 900px,var(--bg3) 1500px);
+    color:var(--ink); line-height:1.65; padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  }
+  #app{max-width:462px;margin:0 auto;padding:0 14px}
+  .card{background:#fff;border-radius:20px;padding:20px 17px;margin-bottom:14px;
+    box-shadow:0 10px 28px rgba(84,60,158,.10)}
+  .fade{animation:fadein .45s ease both}
+  @keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .btn{display:block;width:100%;border:none;border-radius:16px;padding:15px;font-size:16.5px;font-weight:600;
+    background:linear-gradient(135deg,var(--p2),var(--p1));color:#fff;cursor:pointer;
+    box-shadow:0 10px 22px rgba(108,92,231,.35)}
+  .btn:active{transform:scale(.985)}
+  .btn.ghost{background:#f1edfc;color:var(--p1);box-shadow:none;font-weight:500}
+
+  /* ---------- 区块标题（图标+标题+右侧小字） ---------- */
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .sec-head .ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:18px;flex:none;color:#fff}
+  .ic.p{background:var(--p1)} .ic.g{background:linear-gradient(135deg,#34a853,#1e8e3e)}
+  .ic.b{background:var(--blue)} .ic.o{background:var(--orange)}
+  .sec-head b{font-size:18px}
+  .sec-head span{margin-left:auto;font-size:12px;color:var(--sub);flex:none}
+
+  /* ---------- 封面 ---------- */
+  #cover{text-align:center;padding-top:5vh;min-height:92vh;display:flex;flex-direction:column;justify-content:center}
+  .cv-badge{display:inline-block;font-size:12px;color:#fff;background:rgba(255,255,255,.22);
+    border:1px solid rgba(255,255,255,.45);padding:4px 14px;border-radius:999px;letter-spacing:2px;margin-bottom:18px}
+  .cv-title{font-size:34px;font-weight:800;color:#fff;letter-spacing:2px;text-shadow:0 4px 18px rgba(70,45,140,.35)}
+  .cv-sub{font-size:14px;color:#f0eaff;margin-top:8px;letter-spacing:1px}
+  .cv-card{margin-top:24px;text-align:center}
+  .cv-meta{display:inline-flex;align-items:center;gap:7px;background:#f8f6fe;border:1px solid var(--line);
+    border-radius:999px;padding:9px 22px;font-size:13.5px;color:#5d5580;white-space:nowrap}
+  .cv-meta i{font-style:normal;font-size:16px}
+  .cv-note{font-size:11.5px;color:var(--sub);margin:14px 2px 16px;display:flex;gap:6px;align-items:flex-start;text-align:left}
+  .cv-note em{font-style:normal;flex:none}
+  #btnResume{display:none;margin-top:10px}
+  .cv-foot{margin-top:18px;font-size:11.5px;color:rgba(255,255,255,.92);letter-spacing:1px}
+
+  /* ---------- 答题 ---------- */
+  #quiz{padding-top:14px}
+  .qbar{margin-bottom:16px}
+  .qbar .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+  .qbar .t{font-size:13px;color:#fff;letter-spacing:1px;font-weight:600}
+  .qbar .n{font-size:12.5px;color:#f0eaff}
+  .track{height:8px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+  .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd88a,#ffb15c);transition:width .25s}
+  .qcard{min-height:318px;display:flex;flex-direction:column}
+  .qidx{font-size:12px;color:var(--p1);font-weight:700;letter-spacing:2px;margin-bottom:8px}
+  .qtext{font-size:20.5px;font-weight:700;line-height:1.55;margin-bottom:auto;padding-bottom:18px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{border:1.6px solid #e9e3f7;background:#faf9ff;border-radius:15px;padding:14px 15px;font-size:15.5px;
+    color:var(--ink);cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:.15s}
+  .opt i{font-style:normal;width:26px;height:26px;border-radius:9px;background:#f0ebfb;color:var(--p1);
+    font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+  .opt.sel{border-color:var(--p1);background:#f3eeff;box-shadow:0 4px 14px rgba(108,92,231,.18)}
+  .opt.sel i{background:var(--p1);color:#fff}
+  .qback{margin-top:14px;text-align:center}
+  .qback button{background:none;border:none;color:rgba(255,255,255,.85);font-size:13px;cursor:pointer;padding:6px 18px}
+  .qhint{font-size:11.5px;color:var(--sub);text-align:center;margin-top:6px}
+
+  /* ---------- 报告头部 ---------- */
+  .rp-head{text-align:center;padding:26px 0 18px}
+  .rp-head h1{font-size:26px;font-weight:800;color:#fff;letter-spacing:2px;text-shadow:0 4px 16px rgba(70,45,140,.35)}
+  .rp-head .pills{margin-top:12px;display:flex;justify-content:center;gap:10px}
+  .rp-head .pills span{font-size:12px;color:#fff;border:1px solid rgba(255,255,255,.55);
+    border-radius:999px;padding:4px 14px;letter-spacing:1px}
+
+  /* ---------- 结果卡 ---------- */
+  .hero{display:flex;gap:16px;align-items:center}
+  .ring{flex:none;width:118px;height:118px;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .num b{font-size:38px;color:var(--p1);line-height:1.05}
+  .ring .num span{font-size:11px;color:var(--sub)}
+  .hero-l{flex:1;min-width:0}
+  .hero-l h2{font-size:23px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+  .hero-l p{font-size:14px;color:#3a3a3e;line-height:1.75;margin-top:8px}
+
+  /* ---------- 图例 ---------- */
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
+  .legend s{width:9px;height:9px;border-radius:99px;display:inline-block;margin-right:5px;vertical-align:-1px}
+  .legend span{font-size:12px;color:#666}
+
+  /* ---------- 雷达 ---------- */
+  .radar-wrap{display:flex;justify-content:center;padding:4px 0 2px}
+
+  /* ---------- 各项天赋详情 ---------- */
+  .dimrow{display:flex;align-items:center;gap:10px;padding:10px 0}
+  .dimrow + .dimrow{border-top:1px solid #f4f1fb}
+  .dimrow .lt{width:27px;height:27px;border-radius:8px;background:var(--p1);color:#fff;font-weight:700;
+    font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+  .dimrow .nm{font-size:14.5px;font-weight:600;width:74px;flex:none}
+  .dimrow .bar{flex:1;height:9px;border-radius:99px;background:#e9e5fa;overflow:hidden}
+  .dimrow .bar i{display:block;height:100%;border-radius:99px;background:var(--p1)}
+  .dimrow .sc{width:30px;text-align:right;font-size:14.5px;font-weight:700;flex:none}
+  .dimrow .lv{width:60px;text-align:center;font-size:12.5px;font-weight:600;flex:none}
+  .lv.a{color:var(--lv1)}.lv.b{color:var(--lv2)}.lv.c{color:var(--lv3)}
+
+  /* ---------- 类型解读 ---------- */
+  .type-name{font-size:24px;font-weight:800;display:flex;align-items:center;gap:9px;margin:2px 0 12px}
+  .type-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .type-tags span{font-size:12.5px;color:var(--p1);background:#efebfc;border-radius:999px;padding:4px 12px}
+  .type-concl{font-size:17.5px;font-weight:800;line-height:1.6;margin-bottom:10px}
+  .type-body{font-size:14.5px;color:#3a3a3e;line-height:1.85}
+  .sub{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;margin:18px 0 10px}
+  .sub .sic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-size:13.5px;flex:none;color:#fff}
+  .quote{background:#fdf6dc;border-left:4px solid var(--orange);border-radius:10px;padding:12px 14px;
+    font-size:14.5px;font-weight:700;color:#8a5a2b;line-height:1.7}
+  .soft-card{background:#eceafa;border-radius:12px;padding:13px 15px;font-size:13.5px;color:#4a4560;line-height:1.75}
+  .warn-card{background:#fdf6dc;border-radius:12px;padding:12px 14px}
+  .warn-card li{list-style:none;font-size:13.5px;color:#5a5340;line-height:1.7;display:flex;gap:8px;padding:3px 0}
+  .warn-card li em{font-style:normal;color:var(--orange);flex:none}
+  .dotlist li{list-style:none;font-size:14px;color:#333;line-height:1.75;display:flex;gap:9px;padding:3px 0}
+  .dotlist li::before{content:"";width:6px;height:6px;border-radius:99px;background:var(--p2);flex:none;margin-top:9px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-size:12.5px;color:var(--p1);background:#efebfc;border-radius:999px;padding:4px 12px}
+  .syn{background:#f4f2fc;border-radius:12px;padding:11px 13px;font-size:13.5px;color:#444;
+    display:flex;gap:10px;align-items:baseline;line-height:1.65}
+  .syn + .syn{margin-top:8px}
+  .syn b{color:var(--green);flex:none;font-size:13.5px}
+  .sim{background:#efedf8;border-radius:14px;padding:13px 15px;margin-top:16px}
+  .sim b{font-size:14.5px}
+  .sim p{font-size:13px;color:#888;margin-top:3px;line-height:1.7}
+
+  /* ---------- 天赋深度解读头部 ---------- */
+  .dd-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .dd-row .em{width:54px;height:54px;border-radius:14px;background:linear-gradient(150deg,#fdf1c8,#f7dd96);
+    display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}
+  .dd-row .r{flex:1;min-width:0}
+  .dd-row .r b{font-size:20px;font-weight:800;display:block;line-height:1.3}
+  .dd-row .barline{display:flex;align-items:center;gap:10px;margin-top:6px}
+  .dd-row .obar{width:96px;height:9px;border-radius:99px;background:#eee;overflow:hidden;flex:none}
+  .dd-row .obar i{display:block;height:100%;border-radius:99px;background:var(--orange)}
+  .dd-row .obar em{font-style:normal;font-size:12.5px;color:var(--sub);white-space:nowrap}
+
+  /* ---------- 霍兰德与职业 ---------- */
+  .hcard{background:#f7f7fa;border-radius:16px;padding:16px;margin-bottom:16px}
+  .hcard .hc-t{font-size:15.5px;font-weight:800}
+  .hcard .hc-t b{color:var(--p1);font-size:17px;letter-spacing:1px;margin-left:4px}
+  .hcard .hc-d{font-size:13px;color:#8a8a9a;line-height:1.8;margin-top:6px}
+  .career-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cc{background:#f8f8fb;border-radius:16px;padding:13px 12px;display:flex;flex-direction:column}
+  .cc .top{display:flex;align-items:flex-start;gap:8px}
+  .cc .no{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--p1),var(--p2));
+    color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+  .cc .nm{font-size:15px;font-weight:800;line-height:1.35;flex:1}
+  .cc .pct{font-size:15px;font-weight:800;color:var(--p1);flex:none}
+  .cc .cbar{height:8px;border-radius:99px;background:#e8e6f5;overflow:hidden;margin:9px 0 10px}
+  .cc .cbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p2),var(--p3))}
+  .cc .ctags{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:9px}
+  .cc .ctags span{font-size:11.5px;color:var(--p1);background:#efeafb;border-radius:999px;padding:2.5px 9px}
+  .cc .cdesc{font-size:12.5px;color:#8a8a9a;line-height:1.6;flex:1}
+  .cc .ctip{font-size:12.3px;color:#b8722c;font-weight:600;line-height:1.55;margin-top:9px}
+
+  /* ---------- 行动计划 ---------- */
+  .plan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .plan .col{background:#f8f6fe;border-radius:15px;padding:12px 10px}
+  .plan .col h4{font-size:12.5px;text-align:center;margin-bottom:3px}
+  .plan .col p{font-size:9.5px;color:var(--sub);text-align:center;margin-bottom:9px}
+  .plan li{list-style:none;font-size:11.3px;color:#55506e;background:#fff;border-radius:10px;
+    padding:7px 8px;margin-bottom:7px;line-height:1.55;display:flex;gap:5px}
+  .plan li em{font-style:normal;color:#57b98a;flex:none;font-weight:700}
+  .foot{font-size:10.5px;color:rgba(70,55,120,.55);text-align:center;line-height:1.8;margin-top:4px;letter-spacing:.5px}
+  .rbtns{display:flex;gap:10px;margin:6px 0 4px}
+  .rbtns .btn{flex:1}
+  .rbtns .btn.ghost{flex:0 0 118px}
+
+  /* ---------- 保存弹层 ---------- */
+  #saveModal{position:fixed;inset:0;background:rgba(30,20,60,.72);z-index:50;display:none;
+    align-items:center;justify-content:center;padding:24px}
+  #saveModal.show{display:flex}
+  .sm-box{background:#fff;border-radius:20px;padding:16px;max-width:330px;width:100%;text-align:center}
+  .sm-box img{width:100%;border-radius:14px;display:block}
+  .sm-box p{font-size:12.5px;color:var(--sub);margin:11px 0}
+  .sm-box button{border:none;background:#f1edfc;color:var(--p1);border-radius:12px;padding:10px 26px;
+    font-size:14px;font-weight:600;cursor:pointer}
+  @media (max-width:375px){
+    .qtext{font-size:19px}.hero-l h2{font-size:20px}
+    .dimrow .nm{width:66px;font-size:13px}.dimrow .lv{width:54px;font-size:11.5px}
+    .plan li{font-size:10.6px}
+    .cc .nm{font-size:13.5px}.cc .ctags span{font-size:10.5px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 封面 ============ -->
+  <section id="cover" class="fade">
+    <div class="cv-badge">职业深度版 · 基于多元智能理论</div>
+    <div class="cv-title">天赋能力测试</div>
+    <div class="cv-sub">找到你与生俱来的优势底色</div>
+    <div class="card cv-card">
+      <div class="cv-meta"><i>📝</i>50 题 · 约 7 分钟</div>
+      <div class="cv-note"><em>🔒</em><span>答案只保存在你自己的手机里，不会上传到任何服务器；没有对错之分，凭第一直觉作答即可。</span></div>
+      <button class="btn" id="btnStart">开始测试</button>
+      <button class="btn ghost" id="btnResume">继续上次的进度</button>
+    </div>
+    <div class="cv-foot">测试结果仅供自我探索参考</div>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section id="quiz" hidden>
+    <div class="qbar">
+      <div class="row"><span class="t">天赋能力测试 · 职业深度版</span><span class="n" id="qNum">1 / 50</span></div>
+      <div class="track"><div class="fill" id="qFill" style="width:2%"></div></div>
+    </div>
+    <div class="card qcard fade" id="qCard">
+      <div class="qidx" id="qIdx">Q01</div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+    </div>
+    <div class="qback"><button id="btnPrev">← 上一题</button></div>
+    <div class="qhint">选择最符合你真实情况的选项</div>
+  </section>
+
+  <!-- ============ 报告 ============ -->
+  <section id="result" hidden></section>
+</div>
+
+<!-- 保存卡片弹层 -->
+<div id="saveModal">
+  <div class="sm-box">
+    <img id="saveImg" alt="天赋卡片">
+    <p>长按图片保存到相册</p>
+    <button onclick="document.getElementById('saveModal').classList.remove('show')">关 闭</button>
+  </div>
+</div>
+
+<script>
+/* ==================================================================
+   ① 基本配置
+================================================================== */
+const CONFIG = {
+  brand: '天赋能力测试',
+  footer: '测试基于多元智能理论与霍兰德职业兴趣理论 · 结果仅供自我探索参考'
+};
+
+/* ==================================================================
+   ② 十维天赋定义
+================================================================== */
+const DIMS = {
+  A:{name:'内省',      emoji:'🪞', desc:'自我认知与情绪管理'},
+  B:{name:'人际',      emoji:'👥', desc:'人际交往与共情能力'},
+  C:{name:'创造',      emoji:'🧩', desc:'创新思维与突破常规'},
+  D:{name:'美学',      emoji:'🖼️', desc:'审美感知与艺术表达'},
+  E:{name:'逻辑-算数', emoji:'🧮', desc:'数学计算与逻辑推理'},
+  F:{name:'自然',      emoji:'🌿', desc:'自然观察与生态理解'},
+  G:{name:'身体-动觉', emoji:'🤸', desc:'身体协调与运动技能'},
+  H:{name:'音乐',      emoji:'🎵', desc:'节奏感知与音乐表达'},
+  I:{name:'空间',      emoji:'🧭', desc:'空间想象与方向感知'},
+  J:{name:'语言',      emoji:'📖', desc:'语言表达与文字驾驭'}
+};
+const DIM_KEYS = ['A','B','C','D','E','F','G','H','I','J'];
+const LEVEL = s => s>=16 ? {t:'非常擅长',cls:'a'}
+                 : s>=12 ? {t:'有些擅长',cls:'b'}
+                 :         {t:'待发展',  cls:'c'};
+
+/* ==================================================================
+   ③ 题库（50 题）
+================================================================== */
+const QUESTIONS = [
+  {d:'A',t:'我经常一个人复盘自己哪里做得好、哪里可以改进。'},
+  {d:'B',t:'朋友心情不好时，往往 TA 还没开口，我就先察觉到了。'},
+  {d:'C',t:'我经常冒出一些「和别人不一样」的点子。'},
+  {d:'D',t:'看到配色和排版舒服的东西，我会多看两眼，甚至截图收藏。'},
+  {d:'E',t:'别人讲一件事讲得很绕时，我心里已经把它拆成了 1、2、3。'},
+  {d:'F',t:'我能注意到植物、动物、天气的细微变化。'},
+  {d:'G',t:'新的运动或舞蹈动作，我看几遍就能模仿个大概。'},
+  {d:'H',t:'听歌时我会留意旋律和编曲的细节，而不只是歌词。'},
+  {d:'I',t:'我方向感不错，去过一次的地方基本记得路。'},
+  {d:'J',t:'我能把复杂的事讲得让别人听懂，常被叫去「总结一下」。'},
+
+  {d:'A',t:'情绪上来的时候，我能比较快地分辨出自己「到底在难受什么」。'},
+  {d:'B',t:'别人起冲突时，我常常能当那个把两边都劝明白的人。'},
+  {d:'C',t:'看到现成的产品或做法，我总忍不住想：「改成这样会不会更好？」'},
+  {d:'D',t:'我对穿搭、房间、桌面的「好看」很敏感，乱糟糟会难受。'},
+  {d:'E',t:'做决定时，我更依赖分析和利弊清单，而不是拍脑袋。'},
+  {d:'F',t:'到了山里、海边这类自然环境，我的状态会明显变好。'},
+  {d:'G',t:'我动手能力不错，东西小坏了我愿意自己拆开试着修。'},
+  {d:'H',t:'给我一段熟悉的旋律，我能比较准地哼出来、打准节奏。'},
+  {d:'I',t:'我能在脑子里「旋转」一个物体，想象它换个角度的样子。'},
+  {d:'J',t:'我喜欢玩文字：写东西、改措辞、起名字、讲段子。'},
+
+  {d:'A',t:'我很清楚自己喜欢什么、讨厌什么，很少因为别人说什么而动摇。'},
+  {d:'B',t:'陌生场合里，我能比较快地和陌生人聊起来。'},
+  {d:'C',t:'我喜欢把两个不相干的东西组合出新玩法。'},
+  {d:'D',t:'我能分清「好看」和「更好看」之间的细微差别，并说出原因。'},
+  {d:'E',t:'我喜欢下棋、解谜、推理这类需要动脑的游戏。'},
+  {d:'F',t:'我对季节、节气、自然规律有种天然的敏感。'},
+  {d:'G',t:'让我长时间坐着不动很难受，我需要动起来才舒服。'},
+  {d:'H',t:'听到有人跑调或节奏乱，我会浑身难受。'},
+  {d:'I',t:'收纳、装箱、摆放东西，我能很快想清楚怎么安排最合适。'},
+  {d:'J',t:'学生时代，语文、文科类我学得比较轻松，课文单词记得住。'},
+
+  {d:'A',t:'独处对我来说是充电，不是无聊。'},
+  {d:'B',t:'团队里有分歧时，大家愿意听我来协调。'},
+  {d:'C',t:'小时候我就喜欢编故事、编游戏规则，或搞点小发明。'},
+  {d:'D',t:'刷到很美的照片、设计或风景，我会真的感到治愈。'},
+  {d:'E',t:'看到数据和规则，我会本能地找规律，也爱找漏洞。'},
+  {d:'F',t:'衣柜、文件、收藏夹，我都习惯分类整理得井井有条。'},
+  {d:'G',t:'学新东西时，我偏好「直接上手做」，而不是先啃说明书。'},
+  {d:'H',t:'音乐对我的情绪影响很大，我会按心情切换歌单。'},
+  {d:'I',t:'平面图、地图、示意图，我基本一看就懂。'},
+  {d:'J',t:'看到好句子我会摘下来，还会反复品味。'},
+
+  {d:'A',t:'做重要决定前，我会先问自己：这是我想要的，还是别人期待我要的？'},
+  {d:'B',t:'我记得住身边人的喜好和在意的事，并顺手照顾到。'},
+  {d:'C',t:'和按部就班相比，我更享受从零开始创造一个东西的过程。'},
+  {d:'D',t:'送人东西时，我会在包装和细节上花心思。'},
+  {d:'E',t:'一件事逻辑不通，哪怕大家都信，我也很难被说服。'},
+  {d:'F',t:'我更喜欢在安静、自然的环境里工作生活，而不是闹市。'},
+  {d:'G',t:'做手工、做饭、运动时，我的手又快又协调。'},
+  {d:'H',t:'学生时代学乐器或唱歌，我上手比较快（现在也常哼着编旋律）。'},
+  {d:'I',t:'回忆往事时，我脑子里像放电影一样有画面和细节。'},
+  {d:'J',t:'讨论或辩论时，我能比较快地组织出有条理的话。'}
+];
+
+/* ==================================================================
+   ④ 天赋类型（按最高维度定类型）
+================================================================== */
+const TYPES = {
+  A:{name:'深度洞察型', emoji:'🔍',
+     body:'你天生自带一面「内心的镜子」：能看见自己的情绪从哪来、行为为什么发生，也能在喧嚣里守住自己的节奏。你不追热点、不盲从，因为你的判断标准长在自己心里。',
+     combo:'洞察打底、内省助攻——你比别人更早看清问题，也更清楚自己要什么。这份清醒让你在关键选择上很少走错路。',
+     challenge:'向内看得多、向外说得少，洞察容易闷在自己心里；对自己要求过高时容易内耗。'},
+  B:{name:'共情联结型', emoji:'🤝',
+     body:'你对人的感受有一种「先知道」的能力：气氛变了、有人不对劲了，你总是第一个察觉。你天生擅长把人和人连起来——倾听、翻译、调和，你在的地方，关系就不容易断。',
+     combo:'共情打底、协调助攻——你既能接住情绪，又能把人和人连起来，是团队里天然的粘合剂。',
+     challenge:'承接太多别人的情绪会把自己掏空；不好意思拒绝，时间容易被别人填满。'},
+  C:{name:'创意引擎型', emoji:'💡',
+     body:'你的大脑像一台永动机：别人看到的是「事情」，你看到的是「还能怎么样」。你不满足于现状，总想改一改、组一组、换一换——世界在你眼里是一堆积木，永远可以重新搭。',
+     combo:'创造打底、联想助攻——在常规之外找答案，把不可能变成新方案，是别人难以复制的组合竞争力。',
+     challenge:'点子太多，落地太少；对重复性执行工作耐心不足。'},
+  D:{name:'审美革新派', emoji:'🎨',
+     body:'你对「好看」有一种说不清但很准的直觉：差一点的配色、歪一毫米的排版，你一眼就能看出来。美对你不是装饰，而是一种严肃的判断力——你知道什么值得被留下来。',
+     combo:'创造打底、美学助攻——在常规之外找答案，把不可能变成新方案。再配合美学天赋，能形成别人难以复制的组合竞争力。',
+     challenge:'点子太多，落地太少。对重复性执行工作耐心不足。'},
+  E:{name:'理性架构师', emoji:'📐',
+     body:'你的大脑自带一套「结构化处理器」：再乱的信息进来，你都能理出因果、排出优先级。别人焦虑的时候，你在找变量；别人跟风的时候，你在核对逻辑。',
+     combo:'逻辑打底、分析助攻——你总能把混乱拆成结构，让答案自己浮出来，是团队里「最会拆问题的人」。',
+     challenge:'容易想得太满才动手，错过最佳时机；有时忽略情绪和人情因素。'},
+  F:{name:'自然敏锐型', emoji:'🌿',
+     body:'你看得见别人看不见的细节：叶脉的走向、云的变化、事物的细微差异。你天生擅长分类和归纳，能把混乱的世界整理成秩序。自然对你不是风景，而是能量的来源。',
+     combo:'观察打底、分类助攻——你看得见别人忽略的细节与规律，天然适合做研究、整理与深度内容。',
+     challenge:'只观察不表达时，发现容易被埋没；过度求稳会错过需要冒险的时机。'},
+  G:{name:'行动实践派', emoji:'🚀',
+     body:'你是典型的「手上比脑子里快」：想学什么就直接上手，东西坏了就拆开修。身体是你的学习器官，做一遍胜过听十遍。别人还在讨论方案，你已经拿到第一版反馈。',
+     combo:'行动打底、实践助攻——先做再说的你，总能比讨论更早拿到真实反馈，执行就是你的护城河。',
+     challenge:'偶尔先做后想，方向错了才回头；对纯理论的事缺乏耐心。'},
+  H:{name:'韵律感知型', emoji:'🎵',
+     body:'你的耳朵比别人多一层滤镜：节奏、音准、编曲的层次，你一耳朵就能分辨。音乐不只是你的爱好，它直接参与你的情绪系统——你能被一段旋律治愈，也能用声音影响别人。',
+     combo:'节奏打底、听感助攻——你自带对韵律和层次的敏感，内容、音频、氛围营造都是你的主场。',
+     challenge:'天赋容易只留在耳机里，缺少输出出口；对嘈杂环境敏感，容易分心。'},
+  I:{name:'空间构想家', emoji:'🗺️',
+     body:'你的想象力是立体的：物体可以在你脑中旋转，空间可以在你脑中重排。看地图、装行李、布局房间，你总能「先看到结果再动手」。',
+     combo:'空间打底、想象助攻——你能在脑中先「看见」结果再动手，设计与规划类任务对你近乎直觉。',
+     challenge:'构想容易停在脑内，缺少动手验证；对杂乱环境容忍度低。'},
+  J:{name:'言语影响者', emoji:'🎤',
+     body:'文字和语言是你的原生武器：复杂的事经你一说就清楚了，平淡的话经你一讲就好听了。你天生知道怎么说，别人才听得进去。',
+     combo:'语言打底、表达助攻——你总能把复杂的事讲清楚，把平淡的事讲好听，表达就是你的放大器。',
+     challenge:'说得太多时重点会被稀释；输入不足时表达会变空。'}
+};
+
+/* ==================================================================
+   ⑤ 十维深度解读（第一/第二天赋卡内容）
+================================================================== */
+const DIM_DEEP = {
+  A:{quote:'向内看得清，是所有选择的起点。',
+     desc:'你习惯观察自己的情绪和动机，清楚自己要什么、不要什么。这份自我觉察让你在别人随波逐流时，依然守得住自己的节奏。',
+     traits:['能快速分辨「我难受的到底是什么」','独处让你充电，而不是无聊','做决定前会先问自己想要什么','很少因为别人的评价而动摇'],
+     scenes:['自我管理/情绪调节','复盘教练/成长陪伴','战略与决策支持','心理与内容创作'],
+     pitfalls:['想得太深、说得太少，容易被误解成疏远','对自己要求过高，容易内耗'],
+     syn:[{d:'B',text:'把洞察讲出来，变成照亮别人的建议'},{d:'E',text:'给直觉装上结构，判断更快被听见'}],
+     tips:['写复盘日记，把洞察沉淀成方法','每月和一位信得过的人深聊一次','把「我为什么这么想」讲给别人听','给思考设截止时间，防止过度反刍'],
+     sim:{n:'苏格拉底',desc:'以「认识你自己」为信条、用提问改变人类思考方式的哲学家。'}},
+  B:{quote:'让人感到「被看见」，是你天生的能力。',
+     desc:'你对气氛和情绪的变化极其敏感，总能第一时间察觉谁不对劲。你擅长倾听、调和与连接，你在的地方，关系就不容易断。',
+     traits:['朋友还没开口，你就察觉到情绪','能同时理解冲突双方的立场','陌生场合也能自然地聊起来','记得住身边人各自在意的事'],
+     scenes:['客户成功/用户运营','HR/团队协调','教育与培训','销售与商务合作'],
+     pitfalls:['承接太多别人的情绪，容易把自己掏空','不好意思拒绝，日程总被别人填满'],
+     syn:[{d:'A',text:'分得清哪些是自己的情绪、哪些是别人的'},{d:'J',text:'把共情变成会说话的安慰与表达'}],
+     tips:['练习温和而明确的拒绝','每天留一段独处时间回血','把人脉整理成名单，定期维护','在团队里主动做协调者，放大口碑'],
+     sim:{n:'戴尔·卡耐基',desc:'用「让人喜欢」的洞察影响了几代人沟通方式的大师。'}},
+  C:{quote:'在常规之外找答案，把不可能变成新方案。',
+     desc:'你不满足于标准答案，习惯质疑「为什么只能这样」。你的大脑擅长联想、重组和突破框架，是团队里的点子发动机。',
+     traits:['面对老问题总想试试「有没有别的做法」','点子多，经常被说「脑洞大」','喜欢把不同领域的东西联系起来想','从零到一比从一到十更让你兴奋'],
+     scenes:['创意策划/产品创新','头脑风暴主持','从0到1的新业务','问题解决型创新'],
+     pitfalls:['点子太多，落地太少','对重复性执行工作耐心不足'],
+     syn:[{d:'D',text:'让点子既有新意又有品味'},{d:'G',text:'动手做原型，想法更快变成现实'}],
+     tips:['每天记录 3 个点子，先攒后筛','给每个点子配一个最小验证动作','和执行力强的人组队互补','定期回顾点子库，让好想法浮出来'],
+     sim:{n:'史蒂夫·乔布斯',desc:'站在科技与人文十字路口的创造力标杆。'}},
+  D:{quote:'感知美、创造美，让呈现本身就具有说服力。',
+     desc:'你对色彩、构图、比例和氛围有敏锐直觉，能判断「什么是好的」，并把这种判断力变成作品和环境的品质。',
+     traits:['对配色、排版有天然的感觉','看到好设计会停下来多看几眼','能说出「美」和「不美」差在哪里','在意自己生活空间的氛围与质感'],
+     scenes:['视觉设计/品牌','空间与陈列','影像与摄影','产品体验打磨'],
+     pitfalls:['对「丑但能用」的方案容忍度低，容易纠结细节','审美领先于技能时会有挫败感'],
+     syn:[{d:'C',text:'把审美直觉升级为独特的新方案'},{d:'F',text:'把审美直觉连接真实世界的规律'}],
+     tips:['建立自己的灵感库，定期整理','学一门设计工具，把判断力变成产出','在团队里主动做「最后一公里的美化」','区分「必要的品质」和「过度的完美主义」'],
+     sim:{n:'原研哉',desc:'以「空」与质感著称、用美学重塑日常的设计大师。'}},
+  E:{quote:'把混乱拆成结构，让答案自己浮出来。',
+     desc:'你习惯用因果和规律理解世界，面对复杂信息能快速理清主次。别人焦虑的地方，正是你冷静分析的主场。',
+     traits:['讲话做事习惯先想清楚 1、2、3','喜欢找规律，也爱找漏洞','重要决定依赖利弊分析而不是感觉','逻辑不通的事，很难说服你'],
+     scenes:['数据分析/商业分析','技术/算法','战略咨询','金融与投资研究'],
+     pitfalls:['过度追求「想清楚」而迟迟不动手','容易忽略情绪和人情因素'],
+     syn:[{d:'C',text:'让严谨的框架装得进大胆的假设'},{d:'A',text:'让判断既有逻辑、也符合内心'}],
+     tips:['给分析设时间盒，先完成再完美','把结论翻译成别人听得懂的话','多用图表表达，说服力翻倍','重要决定保留直觉投票权，双轨校验'],
+     sim:{n:'夏洛克·福尔摩斯',desc:'从细节推理出真相的结构化思考者。'}},
+  F:{quote:'看得见细节的秩序，是观察者的天赋。',
+     desc:'你对万物的差异和规律高度敏感，擅长分类、归纳与整理。自然是你能量的来源，秩序感是你思考的方式。',
+     traits:['能注意到动植物和天气的细微变化','喜欢把东西分类得井井有条','在自然环境里状态明显变好','对季节和规律有天然的敏感'],
+     scenes:['自然教育/博物科普','数据整理与研究','品质与流程管理','户外/园艺/可持续'],
+     pitfalls:['只观察不表达，发现容易被埋没','过度求稳，错过需要冒险的时机'],
+     syn:[{d:'D',text:'让秩序感变成有美感的呈现'},{d:'E',text:'把分类本能升级为分析能力'}],
+     tips:['把观察变成记录：笔记、照片、清单','在一个细分领域深挖成「民间专家」','定期到自然里给自己充电','练习把规律讲给别人听'],
+     sim:{n:'大卫·爱登堡',desc:'用一生把自然之美讲给全世界听的人。'}},
+  G:{quote:'先动手，答案在路上出现。',
+     desc:'你是「做中学」的典型：身体是你的学习器官，做一遍胜过听十遍。别人还在讨论方案，你已经拿到第一版反馈。',
+     traits:['新动作看几遍就能模仿个大概','东西坏了总想拆开试试','长时间坐着不动会难受','学新东西偏好直接上手'],
+     scenes:['运动/健身/康复','手作/工艺/制造','现场与应急执行','演出与舞台表达'],
+     pitfalls:['先做后想，偶尔方向错了才回头','对纯理论的东西缺乏耐心'],
+     syn:[{d:'E',text:'动手之前先花 10 分钟想清楚步骤'},{d:'C',text:'让巧手永远有新东西可做'}],
+     tips:['用「60 分就出发」对抗过度准备','把手艺练成拿得出手的代表作','定期复盘，让动作沉淀成方法','选实操型学习路径，项目优于课程'],
+     sim:{n:'成龙',desc:'把身体智慧玩成语言的动作设计大师。'}},
+  H:{quote:'世界在你耳中，自有节奏。',
+     desc:'你对节奏、旋律和音色的层次有一耳朵分辨的敏感度。音乐直接参与你的情绪系统，你能被旋律治愈，也能用声音影响别人。',
+     traits:['会留意编曲细节，而不只是歌词','听一遍就能哼出主旋律','有人跑调或节奏乱会浑身难受','情绪会跟着音乐切换'],
+     scenes:['音乐创作/教育','播客/配音/声音设计','视频配乐/剪辑','直播与现场氛围'],
+     pitfalls:['天赋只留在耳机里，缺少输出出口','对「难听」的环境敏感，容易分心'],
+     syn:[{d:'J',text:'韵律感让表达自带感染力'},{d:'D',text:'听觉审美迁移到全方位的内容品质'}],
+     tips:['把歌单整理成你的「曲库资产」','学一种乐器或音频剪辑','尝试给视频配乐或做播客','每天留一段专注聆听的时间'],
+     sim:{n:'坂本龙一',desc:'让声音成为电影情绪一半的作曲大师。'}},
+  I:{quote:'脑内自带画布，先看见结果再动手。',
+     desc:'你的想象力是立体的：物体可以在脑中旋转，空间可以在脑中重排。看地图、装行李、布局房间，你总能快速「看见」最优解。',
+     traits:['去过一次的地方基本记得路','能在脑中「旋转」物体的角度','收纳装箱总能安排得刚刚好','看平面图几乎不需要思考'],
+     scenes:['设计/建筑/空间规划','摄影/影像构图','桌面与收纳整理','地图与信息可视化'],
+     pitfalls:['构想停在脑内，缺少动手验证','对杂乱环境容忍度低'],
+     syn:[{d:'D',text:'让空间既好用又好看'},{d:'G',text:'把构想亲手变成现实'}],
+     tips:['把构想画出来：草图、平面图','学一款 3D 或设计工具','玩拼图、模型，保持「脑内渲染」','给构想设 deadline，防止过度打磨'],
+     sim:{n:'安藤忠雄',desc:'用光与几何重塑空间的建筑诗人。'}},
+  J:{quote:'一句话讲清复杂的事，是你的超能力。',
+     desc:'文字和语言是你的原生武器：复杂的事经你一说就清楚，平淡的话经你一讲就好听。你天生知道怎么说，别人才听得进去。',
+     traits:['常被叫去「总结一下」','写东西能帮你把思路理清楚','看到好句子会反复品味','讨论时能快速组织出有条理的话'],
+     scenes:['内容创作/文案','教育与知识分享','公关/谈判/主持','翻译与跨文化沟通'],
+     pitfalls:['想得明白但说得太多，重点被稀释','输入跟不上输出时，表达会变空'],
+     syn:[{d:'B',text:'表达加上共情，就是影响力'},{d:'E',text:'让漂亮的话经得起推敲'}],
+     tips:['每天写 100 字，写起来就赢一半','练习把专业内容讲给外行听','收集并模仿你喜欢的表达','朗读练感染力，写作练精确'],
+     sim:{n:'罗振宇',desc:'把「会说话」做成一门生意的内容先知。'}}
+};
+
+/* ==================================================================
+   ⑥ 霍兰德职业代码（由十维得分加权推导）
+================================================================== */
+const HOLLAND = {
+  R:{n:'现实型',d:'动手实践、操作工具与设备、偏好具体任务'},
+  I:{n:'研究型',d:'思考分析、探索原理、偏好研究与解决问题'},
+  A:{n:'艺术型',d:'创意表达、自由创作、偏好非结构化的工作'},
+  S:{n:'社会型',d:'助人合作、沟通教导、偏好服务与协作'},
+  E:{n:'企业型',d:'说服影响、组织推动、偏好目标导向的工作'},
+  C:{n:'常规型',d:'条理规范、精细执行、偏好流程与秩序'}
+};
+const HOLLAND_W = {
+  R:{G:.6,F:.4}, I:{E:.6,A:.25,F:.15}, A:{D:.3,C:.25,H:.2,I:.25},
+  S:{B:.55,J:.25,A:.2}, E:{B:.35,J:.25,C:.25,G:.15}, C:{E:.4,A:.3,I:.3}
+};
+
+/* ==================================================================
+   ⑦ 职业库（w = 各维权重）
+================================================================== */
+const CAREERS = [
+  {name:'平面设计师', w:{D:.35,C:.25,I:.2,J:.1,E:.1}, desc:'需要审美判断力与软件技能', tip:'用作品集说话，先临摹再原创'},
+  {name:'配音演员', w:{H:.35,J:.3,B:.15,G:.1,D:.1}, desc:'需要对声音的细微变化有高度敏感性', tip:'从有声书或短视频配音起步'},
+  {name:'内容策划', w:{J:.3,C:.25,B:.2,E:.15,D:.1}, desc:'选题、结构与传播感觉缺一不可', tip:'从拆解 10 篇爆款选题开始'},
+  {name:'视频编导', w:{C:.3,D:.2,J:.2,I:.15,H:.15}, desc:'需要叙事、审美与统筹能力', tip:'从短视频创作练起'},
+  {name:'心理咨询师', w:{A:.3,B:.3,J:.15,E:.1,F:.15}, desc:'需要深度的自我认知和情绪理解', tip:'需要专业培训和认证'},
+  {name:'作家', w:{J:.35,A:.25,C:.2,D:.1,E:.1}, desc:'需要深度的内心探索', tip:'从写作分享开始积累'},
+  {name:'产品经理', w:{E:.3,C:.25,B:.25,J:.1,I:.1}, desc:'拆解问题、提出方案、协调各方', tip:'从写一份产品体验报告开始'},
+  {name:'数据分析师', w:{E:.4,A:.2,I:.2,F:.1,C:.1}, desc:'从数字里读出别人看不到的信号', tip:'先掌握 Excel → SQL → BI 一条线'},
+  {name:'软件工程师', w:{E:.35,I:.2,A:.2,C:.15,J:.1}, desc:'逻辑推理 + 抽象空间感，写代码像解谜', tip:'做 3 个完整小项目胜过刷题'},
+  {name:'教师 / 培训师', w:{J:.3,B:.3,A:.15,C:.1,E:.15}, desc:'把知识讲明白并照顾到人', tip:'从一场 15 分钟的内部分享开始'},
+  {name:'市场营销 / 增长', w:{C:.3,B:.25,J:.2,E:.15,G:.1}, desc:'创意出招 + 懂人 + 讲得好', tip:'帮一个小商家免费做一次活动策划'},
+  {name:'主播 / 主持人', w:{J:.3,B:.25,G:.2,C:.15,H:.1}, desc:'临场表达 + 接住别人 + 舞台能量', tip:'先录 20 期短视频练镜头感'},
+  {name:'摄影 / 旅拍', w:{D:.3,I:.25,C:.2,F:.15,G:.1}, desc:'画面感 + 审美 + 观察力', tip:'先定一个小方向拍满 1000 张'},
+  {name:'音乐人 / 音乐教育', w:{H:.45,D:.2,J:.15,C:.1,B:.1}, desc:'听觉天赋是护城河，教学让它变收入', tip:'把翻唱/原创发到平台'},
+  {name:'运动教练 / 康复指导', w:{G:.4,B:.2,F:.15,E:.15,A:.1}, desc:'身体智慧 + 懂人 + 懂原理', tip:'先考一个权威认证'},
+  {name:'手作主理人 / 匠人', w:{G:.3,D:.25,C:.2,F:.15,I:.1}, desc:'手上的功夫 + 眼里的审美', tip:'做出 10 件能卖的作品，摆一次市集'},
+  {name:'园艺 / 自然教育', w:{F:.4,B:.2,G:.15,A:.1,D:.15}, desc:'对自然的敏感 + 分享欲', tip:'从阳台花园 Vlog 或社区自然课开始'},
+  {name:'建筑 / 室内设计', w:{I:.35,D:.3,C:.15,E:.15,G:.05}, desc:'空间想象力 + 审美 + 逻辑', tip:'先做 3 个免费空间改造方案'},
+  {name:'整理收纳师', w:{I:.3,F:.25,G:.2,B:.15,D:.1}, desc:'空间规划 + 分类天赋 + 动手能力', tip:'帮 3 个朋友免费整理，拍前后对比'},
+  {name:'翻译 / 本地化', w:{J:.4,E:.2,A:.15,I:.15,D:.1}, desc:'语言功底 + 严谨逻辑', tip:'从字幕组或公开文档翻译起步'},
+  {name:'HR / 组织发展', w:{B:.35,A:.2,J:.15,E:.15,C:.15}, desc:'懂人 + 懂自己 + 会沟通', tip:'从小团队的全盘 HR 做起'},
+  {name:'生涯规划师', w:{B:.3,A:.3,J:.2,E:.1,C:.1}, desc:'你经历过自我探索，也擅长陪别人找到答案', tip:'先考取认证，免费咨询 10 人起步'},
+  {name:'科研 / 深度研究', w:{E:.3,F:.25,A:.25,I:.15,J:.05}, desc:'观察细致、思维独立', tip:'从复现一篇论文/报告开始'},
+  {name:'品牌 / 内容运营', w:{J:.25,C:.25,D:.2,B:.15,E:.15}, desc:'内容手感 + 审美 + 对人的理解', tip:'从运营自己的账号开始'},
+  {name:'新媒体运营', w:{J:.3,C:.25,B:.2,D:.15,E:.1}, desc:'选题、网感与用户互动，账号冷启动的核心岗位', tip:'从运营自己的账号开始，数据就是简历'},
+  {name:'电商运营 / 店铺主理人', w:{E:.3,B:.2,C:.2,D:.15,J:.15}, desc:'选品、页面与转化的综合博弈，适合有经营感的人', tip:'先从一件代发或二手转卖练全流程'},
+  {name:'直播带货主播', w:{J:.3,B:.25,G:.2,C:.15,E:.1}, desc:'临场表达 + 信任感 + 体力，镜头前的高强度输出', tip:'先做 20 场无人直播练话术和节奏'},
+  {name:'编剧 / 剧本创作', w:{J:.35,C:.3,A:.2,B:.15}, desc:'把对人性的洞察变成结构与台词', tip:'从短片剧本练起，先完成第一稿'},
+  {name:'漫画师 / 绘本作者', w:{D:.3,C:.25,I:.2,J:.15,A:.1}, desc:'画面叙事 + 个人风格，是内容行业的稀缺品', tip:'每周一更短篇，连载 10 期找风格'},
+  {name:'游戏策划', w:{C:.3,E:.25,I:.2,B:.15,J:.1}, desc:'规则设计 + 玩家心理 + 数值平衡', tip:'拆解 3 款你最喜欢的游戏的系统设计'},
+  {name:'UI/UX 设计师', w:{I:.3,D:.25,E:.2,C:.15,B:.1}, desc:'在好用与好看之间找最优解', tip:'重做 3 个常用 App 的体验报告当作品'},
+  {name:'前端开发工程师', w:{E:.3,I:.25,A:.2,C:.15,J:.1}, desc:'逻辑 + 视觉还原，离用户最近的工程岗', tip:'做 3 个能上线的小工具，比刷题有用'},
+  {name:'财务 / 审计', w:{E:.4,A:.2,F:.2,I:.1,J:.1}, desc:'对数字和规则的严谨，是企业运转的底座', tip:'先考初级职称，从代账或审计助理入门'},
+  {name:'法务 / 合规', w:{J:.3,E:.3,A:.2,I:.1,F:.1}, desc:'读得进条文、抠得出漏洞，靠严谨立身', tip:'从合同审核和合规文书练起'},
+  {name:'口译员', w:{J:.35,E:.2,B:.2,G:.15,A:.1}, desc:'高强度的即时转换，语言与心态的双重功夫', tip:'每天影子跟读 30 分钟，先练交替传译'},
+  {name:'导游 / 旅行策划', w:{B:.3,J:.2,F:.2,G:.15,I:.15}, desc:'把风景讲成故事，把行程安排成体验', tip:'先考导游证，从周边一日团带起'},
+  {name:'民宿 / 小店主理人', w:{D:.3,B:.25,G:.2,F:.15,I:.1}, desc:'审美 + 待客 + 经营，把生活方式做成生意', tip:'先从改造一间房、运营一个账号开始'},
+  {name:'烘焙 / 料理创作者', w:{G:.3,D:.25,F:.2,C:.15,E:.1}, desc:'手感的艺术，配方里藏着秩序感', tip:'固定做 10 款招牌，拍成内容积累客群'},
+  {name:'咖啡师 / 感官测评', w:{F:.3,D:.25,G:.2,E:.15,B:.1}, desc:'对风味细节的敏锐，是感官行业的门票', tip:'考证 + 盲测训练，坚持记风味笔记'},
+  {name:'宠物训练师 / 宠物博主', w:{F:.3,B:.25,G:.2,J:.15,D:.1}, desc:'对动物行为的观察 + 耐心，内容化空间大', tip:'从训练自家宠物拍系列视频开始'},
+  {name:'舞蹈老师 / 形体教练', w:{G:.4,H:.25,B:.2,D:.15}, desc:'身体表现力 + 教学，舞台与讲台的结合', tip:'先考师资认证，从工作坊助教做起'},
+  {name:'调音师 / 音频后期', w:{H:.35,I:.25,E:.2,G:.1,D:.1}, desc:'耳朵是生产力，细节决定成片质感', tip:'从给播客/短片做后期接单开始'},
+  {name:'播客主理人', w:{J:.3,H:.25,B:.2,C:.15,A:.1}, desc:'声音里的内容生意，陪伴感是核心壁垒', tip:'先出 10 期再谈变现，固定更新是关键'},
+  {name:'项目管理 / 供应链', w:{E:.3,I:.25,B:.2,G:.15,F:.1}, desc:'把混乱的人与事排出顺序，交付为王', tip:'考个项目管理认证，从执行岗切入'},
+  {name:'服装搭配师 / 造型师', w:{D:.35,I:.25,B:.15,C:.15,G:.1}, desc:'审美落在人身上，就是最直观的生意', tip:'从朋友圈免费造型改造积累案例'},
+  {name:'展览 / 活动策划', w:{I:.3,J:.25,B:.2,C:.15,E:.1}, desc:'空间叙事 + 统筹执行，一场活动一道作品', tip:'先办一场 30 人的小型线下活动'},
+  {name:'亲子 / 家庭教育指导', w:{B:.3,J:.25,A:.2,F:.15,E:.1}, desc:'懂孩子更懂父母，家庭场景的长期需求', tip:'考证 + 从社群分享起步'},
+  {name:'理财规划师', w:{E:.35,B:.25,J:.2,A:.1,F:.1}, desc:'数字理性 + 对人的信任构建', tip:'先系统学习考证，从家庭资产诊断开始'}
+];
+
+/* ==================================================================
+   ⑧ 分阶段行动计划
+================================================================== */
+const ACTIONS = {
+  A:{short:['每天睡前写 3 行复盘日记','列一张「能量清单」：什么在滋养/消耗你','选一个困惑，用文字把它写清楚'],
+     mid:['建立个人决策模板：目标—选项—代价','公开记录你的思考（小红书/公众号）','找一位深度交流的伙伴每月对谈'],
+     long:['把复盘方法沉淀成自己的体系','向教练/心理/战略方向深造','打造以洞察为核心的个人 IP']},
+  B:{short:['主动组织一次朋友聚会','练习复述：「你的意思是…对吗？」','记下 3 次你成功调和分歧的瞬间'],
+     mid:['在社群里担任组织者或管理员','系统学一门沟通/课程设计技能','完成 3 次公开分享或主持'],
+     long:['向 HR/教育/心理方向深耕','组建自己的社群或圈子','把人脉变成彼此成就的网络']},
+  C:{short:['每天记 3 个点子，不评判','把一个「不方便」改造成小工具','给喜欢的产品挑 3 个毛病并给方案'],
+     mid:['用一个 AI 工具放大你的点子','发起一个 30 天副业小实验','参加一次创作/黑客松活动'],
+     long:['向产品/营销/创作方向深耕','做一个属于自己的产品或 IP','让点子经过执行变成资产']},
+  D:{short:['建灵感收藏夹，每天存 3 张','改造你的一平米桌面','给朋友的穿搭或照片提 1 次建议'],
+     mid:['学一款设计工具（Canva/Figma）','接一单真实的美化需求','为自己的内容做一套视觉模板'],
+     long:['向设计/摄影/视觉方向深耕','形成个人审美风格与作品集','用品味做选品或品牌主理人']},
+  E:{short:['把一个纠结的决定写成利弊清单','用表格记录一周的时间和钱','拆解一个你佩服的案例的逻辑'],
+     mid:['学 Excel/SQL/Python 之一','在自己的领域做一次数据分析','输出一篇理性分析长文'],
+     long:['向数据/战略/研究方向深造','成为团队里最会拆问题的人','用分析能力做咨询或研究']},
+  F:{short:['认领一盆植物并记录变化','每周去一次公园观察一个物种','把收藏夹做一次彻底分类'],
+     mid:['系统学习博物知识（鸟/植物/星）','开始自然笔记或观察日记','组织一次 CityWalk 或户外活动'],
+     long:['向自然教育/园艺/环保方向深耕','成为细分领域的民间专家','把观察力用在研究或内容上']},
+  G:{short:['想清楚 60% 就先动手','本周修好或做出一样东西','尝试一次新的运动'],
+     mid:['学一门手艺（烹饪/木工/剪辑）','把爱好做出能拿得出手的作品','参加一次线下活动或市集'],
+     long:['向运动/手作/技术方向深耕','做自己的手作品牌或工作室','用「做出来」的能力链接世界']},
+  H:{short:['建立按心情分类的歌单体系','每天听一首新歌并写下感受','跟着节奏做一次身体律动'],
+     mid:['学一种乐器或音频剪辑','尝试给视频配乐或做播客','参加一次音乐活动或合唱'],
+     long:['向音乐制作/声音设计方向深耕','把听觉审美变成内容或副业','用声音治愈自己和他人']},
+  I:{short:['重新布局房间并画一张平面图','玩一次拼图、模型或 3D 游戏','观察并画下你所在的空间'],
+     mid:['学 SketchUp/Blender 或收纳规划','帮朋友做一次空间改造','为自己的内容设计信息图'],
+     long:['向建筑/室内/工业设计深耕','做空间改造博主或整理师','把想象力用于产品或叙事']},
+  J:{short:['每天写 100 字，写什么都行','把今天学到的事讲给一个人听','收集 3 个你喜欢的表达'],
+     mid:['开一个账号持续公开输出','学一门外语或练朗诵表达','做一次线下分享'],
+     long:['向内容/教育/主持方向深耕','出一本自己的小书或专栏','用表达力建立个人品牌']}
+};
+
+/* ==================================================================
+   逻辑与渲染
+================================================================== */
+const OPT_LABELS = ['非常同意','比较同意','不太同意','不同意'];
+const $ = id => document.getElementById(id);
+const STORE_KEY = 'talent-test-progress-v1';
+let answers = new Array(QUESTIONS.length).fill(null);
+let qIdx = 0;
+
+/* ---------- 封面 ---------- */
+function initCover(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if(saved && Array.isArray(saved.answers) && saved.answers.some(v=>v!==null)){
+      $('btnResume').style.display = 'block';
+      $('btnResume').onclick = () => {
+        answers = saved.answers;
+        const firstNull = saved.answers.findIndex(v=>v===null);
+        qIdx = firstNull === -1 ? QUESTIONS.length-1 : firstNull;
+        showQuiz();
+      };
+    }
+  }catch(e){}
+  $('btnStart').onclick = () => { answers.fill(null); qIdx=0; showQuiz(); };
+}
+
+/* ---------- 答题 ---------- */
+function showQuiz(){
+  $('cover').hidden = true; $('result').hidden = true; $('quiz').hidden = false;
+  window.scrollTo(0,0);
+  renderQ();
+}
+function renderQ(){
+  const q = QUESTIONS[qIdx];
+  $('qNum').textContent = (qIdx+1) + ' / ' + QUESTIONS.length;
+  $('qFill').style.width = Math.max(2, (qIdx)/QUESTIONS.length*100) + '%';
+  $('qIdx').textContent = 'Q' + String(qIdx+1).padStart(2,'0');
+  $('qText').textContent = q.t;
+  const box = $('qOpts'); box.innerHTML = '';
+  OPT_LABELS.forEach((lab,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt' + (answers[qIdx]===i+1 ? ' sel' : '');
+    b.innerHTML = '<i>' + 'ABCD'[i] + '</i><span>' + lab + '</span>';
+    b.onclick = () => pick(i+1);
+    box.appendChild(b);
+  });
+  const c = $('qCard'); c.classList.remove('fade'); void c.offsetWidth; c.classList.add('fade');
+}
+function pick(v){
+  answers[qIdx] = v;
+  saveProgress();
+  [...$('qOpts').children].forEach((el,i)=>el.classList.toggle('sel', i+1===v));
+  setTimeout(()=>{
+    if(qIdx < QUESTIONS.length-1){
+      qIdx++; renderQ();
+      const top = $('qCard').getBoundingClientRect().top;
+      if (top < -4) window.scrollTo(0, window.scrollY + top - 10);
+    }
+    else { finish(); }
+  },170);
+}
+$('btnPrev').onclick = () => { if(qIdx>0){ qIdx--; renderQ(); } };
+function saveProgress(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({answers})); }catch(e){}
+}
+
+/* ---------- 计分 ---------- */
+function computeScores(){
+  const raw = {}; DIM_KEYS.forEach(k=>raw[k]=0);
+  QUESTIONS.forEach((q,i)=>{ if(answers[i]) raw[q.d] += answers[i]; });
+  const pct = {}; DIM_KEYS.forEach(k=>pct[k] = Math.min(1, Math.max(0,(raw[k]-5)/15)));
+  const sorted = [...DIM_KEYS].sort((a,b)=>raw[b]-raw[a]);
+  const hScores = Object.keys(HOLLAND_W).map(L=>{
+    let s=0; for(const[d,w] of Object.entries(HOLLAND_W[L])) s += pct[d]*w;
+    return {L, s};
+  }).sort((a,b)=>b.s-a.s);
+  const hCode = hScores.slice(0,3).map(x=>x.L);
+  const careers = CAREERS.map(c=>{
+    let rawM=0; for(const[d,w] of Object.entries(c.w)) rawM += pct[d]*w;
+    return {...c, match: Math.min(96, Math.round(48 + rawM*48))};
+  }).sort((a,b)=>b.match-a.match).slice(0,6);
+  const avgPct = DIM_KEYS.reduce((s,k)=>s+pct[k],0)/10;
+  return {raw, pct, sorted, hCode, careers, avgPct};
+}
+
+/* ---------- 报告 ---------- */
+function finish(){
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  const S = computeScores();
+  const t1=S.sorted[0], t2=S.sorted[1], t3=S.sorted[2], w1=S.sorted[9], w2=S.sorted[8], w3=S.sorted[7];
+  const type = TYPES[t1];
+  const html = [];
+
+  /* 头部：大标题 + 两枚胶囊 */
+  html.push(`<div class="rp-head fade">
+    <h1>天赋能力测试报告</h1>
+    <div class="pills"><span>职业深度版</span><span>基于多元智能理论</span></div>
+  </div>`);
+
+  /* 结果卡 */
+  const ringC = 2*Math.PI*54;
+  html.push(`<div class="card fade">
+    <div class="hero">
+      <div class="ring">
+        <svg width="118" height="118">
+          <circle cx="59" cy="59" r="54" fill="none" stroke="#edebfa" stroke-width="10"/>
+          <circle cx="59" cy="59" r="54" fill="none" stroke="var(--p1)" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="${(S.avgPct*ringC).toFixed(1)} ${ringC.toFixed(1)}"/>
+        </svg>
+        <div class="num"><b>${Math.round(S.avgPct*100)}</b><span>%</span></div>
+      </div>
+      <div class="hero-l">
+        <h2>${type.emoji} ${type.name}</h2>
+        <p>你最具有 <b>${DIMS[t1].name}、${DIMS[t2].name}、${DIMS[t3].name}</b> 天赋，而 <b>${DIMS[w1].name}、${DIMS[w2].name}</b> 天赋相对较弱。</p>
+      </div>
+    </div>
+  </div>`);
+
+  /* 天赋能力图谱 */
+  html.push(`<div class="card fade"><div class="sec-head"><div class="ic p">▦</div><b>天赋能力图谱</b><span>10维度全景展示</span></div>
+    <div class="radar-wrap">${radarSVG(S.raw)}</div>
+    <div class="legend">
+      <span><s style="background:var(--p1)"></s>16-20 非常擅长</span>
+      <span><s style="background:var(--p3)"></s>12-15 有些擅长</span>
+      <span><s style="background:#d8d5e4"></s>4-11 待发展</span>
+    </div>
+  </div>`);
+
+  /* 各项天赋详情 */
+  html.push(`<div class="card fade"><div class="sec-head"><div class="ic p">☰</div><b>各项天赋详情</b><span>满分 20</span></div>`);
+  DIM_KEYS.forEach(k=>{
+    const lv = LEVEL(S.raw[k]);
+    html.push(`<div class="dimrow">
+      <div class="lt">${k}</div><div class="nm">${DIMS[k].name}</div>
+      <div class="bar"><i style="width:${S.raw[k]/20*100}%"></i></div>
+      <div class="sc">${S.raw[k]}</div><div class="lv ${lv.cls}">${lv.t}</div>
+    </div>`);
+  });
+  html.push('</div>');
+
+  /* 天赋类型解读 */
+  html.push(`<div class="card fade"><div class="sec-head"><div class="ic p">✚</div><b>天赋类型解读</b><span>你的优势组合</span></div>
+    <div class="type-name">${type.emoji} ${type.name}</div>
+    <div class="type-tags">${[t1,t2,t3].map(k=>`<span>${DIMS[k].emoji} ${DIMS[k].name}</span>`).join('')}</div>
+    <div class="type-concl">你以${DIMS[t1].name}天赋为核心，${DIMS[t2].name}与${DIMS[t3].name}天赋为两翼，组合独特</div>
+    <div class="type-body">${type.body}</div>
+    <div class="sub"><div class="sic o">💪</div>核心优势组合</div>
+    <div class="soft-card">${type.combo}</div>
+    <div class="sub"><div class="sic o" style="background:#f7b500">⚡</div>潜在挑战</div>
+    <div class="warn-card"><li><em>●</em><span>${type.challenge}</span></li></div>
+  </div>`);
+
+  /* 核心优势深度解读 ×2 */
+  [[t1,'你的第一天赋'],[t2,'你的第二天赋']].forEach(([k,right])=>{
+    const dd = DIM_DEEP[k];
+    const lv = LEVEL(S.raw[k]);
+    html.push(`<div class="card fade"><div class="sec-head"><div class="ic g">⛰</div><b>核心优势深度解读</b><span>${right}</span></div>
+      <div class="dd-row">
+        <div class="em">${DIMS[k].emoji}</div>
+        <div class="r"><b>${DIMS[k].name}天赋</b>
+          <div class="barline"><div class="obar"><i style="width:${S.raw[k]/20*100}%"></i></div><em>${S.raw[k]}/20 · ${lv.t}</em></div>
+        </div>
+      </div>
+      <div class="quote">${dd.quote}</div>
+      <div class="type-body" style="margin-top:12px">${dd.desc}</div>
+      <div class="sub"><div class="sic p">✦</div>你可能的优势</div>
+      <ul class="dotlist">${dd.traits.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="sub"><div class="sic p" style="background:#5d5580">💼</div>职场最佳应用场景</div>
+      <div class="chips">${dd.scenes.map(x=>`<span>${x}</span>`).join('')}</div>
+      <div class="sub"><div class="sic o" style="background:#ffc93c;color:#7a5b00">!</div>需要注意的陷阱</div>
+      <div class="warn-card">${dd.pitfalls.map(x=>`<li><em>●</em><span>${x}</span></li>`).join('')}</div>
+      <div class="sub"><div class="sic g">🤝</div>与其他天赋的协同</div>
+      ${dd.syn.map(x=>`<div class="syn"><b>+ ${DIMS[x.d].name}天赋</b><span>${x.text}</span></div>`).join('')}
+      <div class="sub"><div class="sic o">💡</div>发挥建议</div>
+      <ul class="dotlist">${dd.tips.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div class="sim"><b>与你相似的人　${dd.sim.n}</b><p>${dd.sim.desc}</p></div>
+    </div>`);
+  });
+
+  /* 职业发展指南 */
+  html.push(`<div class="card fade"><div class="sec-head"><div class="ic b">💼</div><b>职业发展指南</b><span>基于天赋的职业匹配</span></div>
+    <div class="hcard">
+      <div class="hc-t">你的霍兰德职业代码：<b>${S.hCode.join('')}</b></div>
+      <div class="hc-d">${S.hCode.map(L=>`${L} ${HOLLAND[L].n}（${HOLLAND[L].d}）`).join('；')}</div>
+    </div>
+    <div class="sub" style="margin-top:0"><div class="sic" style="background:#5d5580">💼</div>推荐职业方向<span style="margin-left:auto;font-size:12px;color:var(--sub);font-weight:400">6个</span></div>
+    <div class="career-grid">`);
+  S.careers.forEach((c,i)=>{
+    const tags = Object.keys(c.w).sort((a,b)=>c.w[b]-c.w[a]).slice(0,2)
+      .map(k=>`<span>${DIMS[k].emoji} ${DIMS[k].name}</span>`).join('');
+    html.push(`<div class="cc">
+      <div class="top"><div class="no">${i+1}</div><div class="nm">${c.name}</div><div class="pct">${c.match}%</div></div>
+      <div class="cbar"><i style="width:${c.match}%"></i></div>
+      <div class="ctags">${tags}</div>
+      <div class="cdesc">${c.desc}</div>
+      <div class="ctip">🚀 ${c.tip}</div>
+    </div>`);
+  });
+  html.push(`</div></div>`);
+
+  /* 行动计划 */
+  const act = ACTIONS[t1];
+  html.push(`<div class="card fade"><div class="sec-head"><div class="ic o">🗓️</div><b>行动计划</b><span>分阶段成长路径</span></div>
+    <div class="type-body" style="font-size:13px;margin-bottom:13px">基于你的主导天赋（${DIMS[t1].name}），建议按下面的节奏把优势变现：</div>
+    <div class="plan">
+      <div class="col"><h4>🌱 短期</h4><p>1-3 个月</p>${act.short.map(x=>`<li><em>✓</em><span>${x}</span></li>`).join('')}</div>
+      <div class="col"><h4>🌿 中期</h4><p>6-12 个月</p>${act.mid.map(x=>`<li><em>✓</em><span>${x}</span></li>`).join('')}</div>
+      <div class="col"><h4>🌳 长期</h4><p>1-3 年</p>${act.long.map(x=>`<li><em>✓</em><span>${x}</span></li>`).join('')}</div>
+    </div></div>`);
+
+  /* 按钮 + 页脚 */
+  html.push(`<div class="rbtns fade">
+    <button class="btn" onclick="saveCard()">保存结果卡片</button>
+    <button class="btn ghost" onclick="location.href=location.pathname">重新测试</button>
+  </div>
+  <div class="foot">${CONFIG.footer}<br>© ${CONFIG.brand}</div>`);
+
+  $('quiz').hidden = true; $('cover').hidden = true;
+  const r = $('result'); r.hidden = false; r.innerHTML = html.join('');
+  window.scrollTo(0,0);
+}
+
+/* ---------- 雷达图 SVG ---------- */
+function radarSVG(raw){
+  const cx=160, cy=155, R=98, N=10;
+  const pt=(i,r)=>{const a=-Math.PI/2 + i*2*Math.PI/N;return [cx+r*Math.cos(a), cy+r*Math.sin(a)];};
+  let s = `<svg width="320" height="322" viewBox="0 0 320 322" style="max-width:100%">`;
+  [0.25,0.5,0.75,1].forEach(f=>{
+    const ps = DIM_KEYS.map((_,i)=>pt(i,R*f).map(v=>v.toFixed(1)).join(',')).join(' ');
+    s += `<polygon points="${ps}" fill="none" stroke="#e9e3f7" stroke-width="1"/>`;
+  });
+  DIM_KEYS.forEach((k,i)=>{
+    const [x,y]=pt(i,R);
+    s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#eee9fa" stroke-width="1"/>`;
+  });
+  const poly = DIM_KEYS.map((k,i)=>pt(i,R*Math.min(1,raw[k]/20)).map(v=>v.toFixed(1)).join(',')).join(' ');
+  s += `<polygon points="${poly}" fill="rgba(108,92,231,.28)" stroke="#6c5ce7" stroke-width="2" stroke-linejoin="round"/>`;
+  DIM_KEYS.forEach((k,i)=>{
+    const [x,y]=pt(i,R*Math.min(1,raw[k]/20));
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#6c5ce7"/>`;
+    const [lx,ly]=pt(i,R+24);
+    const anchor = lx>cx+6?'start':(lx<cx-6?'end':'middle');
+    s += `<text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" fill="#8a83a3">${k}(${raw[k]}分)</text>`;
+  });
+  return s+'</svg>';
+}
+
+/* ---------- 保存卡片 ---------- */
+function saveCard(){
+  const S = computeScores();
+  const t1 = S.sorted[0];
+  const type = TYPES[t1];
+  const W=750, H=1200;
+  const cv = document.createElement('canvas'); cv.width=W; cv.height=H;
+  const g = cv.getContext('2d');
+  const grad = g.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,'#7b6cef'); grad.addColorStop(.55,'#b9aef5'); grad.addColorStop(1,'#efeef8');
+  g.fillStyle=grad; g.fillRect(0,0,W,H);
+  g.fillStyle='rgba(255,255,255,.10)';
+  g.beginPath(); g.arc(650,120,190,0,7); g.fill();
+  g.beginPath(); g.arc(80,1080,240,0,7); g.fill();
+  g.fillStyle='#fff';
+  g.beginPath(); g.roundRect(46,150,W-92,H-330,34); g.fill();
+  g.fillStyle='rgba(255,255,255,.95)'; g.textAlign='center';
+  g.font='600 30px "PingFang SC","Microsoft YaHei",sans-serif';
+  g.fillText('天 赋 能 力 测 试 报 告', W/2, 88);
+  g.font='400 22px "PingFang SC",sans-serif'; g.fillStyle='rgba(255,255,255,.8)';
+  g.fillText('职业深度版 · 基于多元智能理论', W/2, 124);
+  g.fillStyle='#6c5ce7'; g.font='800 72px "PingFang SC","Microsoft YaHei",sans-serif';
+  g.fillText(type.name, W/2, 290);
+  g.fillStyle='#a8672f'; g.font='500 27px "PingFang SC",sans-serif';
+  g.fillText('「 '+type.emoji+' '+DIMS[t1].name+'天赋主导 」', W/2, 344);
+  const cx=W/2, cy=505, r=88, C=2*Math.PI*r;
+  g.strokeStyle='#edebfa'; g.lineWidth=15;
+  g.beginPath(); g.arc(cx,cy,r,0,7); g.stroke();
+  const lg=g.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
+  lg.addColorStop(0,'#9b8cff'); lg.addColorStop(1,'#6c5ce7');
+  g.strokeStyle=lg; g.lineCap='round';
+  g.beginPath(); g.arc(cx,cy,r,-Math.PI/2,-Math.PI/2 + S.avgPct*2*Math.PI); g.stroke();
+  g.fillStyle='#6c5ce7'; g.font='800 58px "PingFang SC",sans-serif';
+  g.fillText(String(Math.round(S.avgPct*100)), cx, cy+12);
+  g.fillStyle='#999'; g.font='400 20px "PingFang SC",sans-serif';
+  g.fillText('综合天赋指数', cx, cy+48);
+  const rows = S.sorted.slice(0,5);
+  const bx=110, bw=W-220, by0=660, bh=44;
+  rows.forEach((k,i)=>{
+    const y = by0 + i*(bh+26);
+    g.textAlign='left'; g.fillStyle='#1a1a1a';
+    g.font='600 24px "PingFang SC",sans-serif';
+    g.fillText(DIMS[k].emoji+' '+DIMS[k].name, bx, y+18);
+    g.fillStyle='#e9e5fa'; g.beginPath(); g.roundRect(bx, y+30, bw, 12, 6); g.fill();
+    g.fillStyle='#6c5ce7'; g.beginPath(); g.roundRect(bx, y+30, Math.max(14,bw*S.raw[k]/20), 12, 6); g.fill();
+    const lv = LEVEL(S.raw[k]);
+    g.textAlign='right'; g.fillStyle='#5d5580'; g.font='700 22px "PingFang SC",sans-serif';
+    g.fillText(S.raw[k]+'分 · '+lv.t, bx+bw, y+18);
+  });
+  g.textAlign='center'; g.fillStyle='rgba(70,55,120,.75)';
+  g.font='400 22px "PingFang SC",sans-serif';
+  g.fillText('霍兰德代码 '+S.hCode.join('')+' ｜ 你的天赋底色，值得被看见', W/2, H-128);
+  g.fillStyle='rgba(70,55,120,.55)'; g.font='400 20px "PingFang SC",sans-serif';
+  g.fillText('© '+CONFIG.brand+' · '+new Date().toLocaleDateString('zh-CN'), W/2, H-92);
+  const url = cv.toDataURL('image/png');
+  $('saveImg').src = url;
+  $('saveModal').classList.add('show');
+  try{
+    const a = document.createElement('a');
+    a.href = url; a.download = '天赋测试报告.png'; a.click();
+  }catch(e){}
+}
+
+/* ---------- 启动 ---------- */
+initCover();
+if(new URLSearchParams(location.search).get('debug')==='1'){
+  answers = answers.map(()=>1+Math.floor(Math.random()*4));
+  finish();
+}
+</script>
+</body>
+</html>
