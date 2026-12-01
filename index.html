@@ -50,7 +50,10 @@
   .cv-card{margin-top:24px;text-align:center}
   .cv-meta{display:inline-flex;align-items:center;gap:7px;background:#f8f6fe;border:1px solid var(--line);
     border-radius:999px;padding:9px 22px;font-size:13.5px;color:#5d5580;white-space:nowrap}
-  .cv-meta i{font-style:normal;font-size:16px}
+  .cv-meta i{font-style:normal;width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;color:var(--p1)}
+  .cv-meta i svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .cv-note em{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;color:#8a7fb6;margin-top:1px}
+  .cv-note em svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .cv-note{font-size:11.5px;color:var(--sub);margin:14px 2px 16px;display:flex;gap:6px;align-items:flex-start;text-align:left}
   .cv-note em{font-style:normal;flex:none}
   #btnResume{display:none;margin-top:10px}
@@ -212,8 +215,8 @@
     <div class="cv-title">天赋能力测试</div>
     <div class="cv-sub">找到你与生俱来的优势底色</div>
     <div class="card cv-card">
-      <div class="cv-meta"><i>📝</i>50 题 · 约 7 分钟</div>
-      <div class="cv-note"><em>🔒</em><span>答案只保存在你自己的手机里，不会上传到任何服务器；没有对错之分，凭第一直觉作答即可。</span></div>
+      <div class="cv-meta"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3Z"/><path d="M16 3v5h4M8 12h8M8 16h6"/></svg></i>50 题 · 约 7 分钟</div>
+      <div class="cv-note"><em aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></em><span>答案只保存在你自己的手机里，不会上传到任何服务器；没有对错之分，凭第一直觉作答即可。</span></div>
       <button class="btn" id="btnStart">开始测试</button>
       <button class="btn ghost" id="btnResume">继续上次的进度</button>
     </div>
