@@ -204,6 +204,30 @@
     .plan li{font-size:10.6px}
     .cc .nm{font-size:13.5px}.cc .ctags span{font-size:10.5px}
   }
+
+  /* 2026 视觉升级：低饱和星空、能力星图、统一线性图标 */
+  body{background:radial-gradient(ellipse at 50% -15%,rgba(180,161,255,.65),transparent 47%),linear-gradient(165deg,#413b88 0%,#7164ba 42%,#b9a9df 76%,#eee9f7 100%);background-attachment:fixed}
+  #cover{position:relative;isolation:isolate;padding-top:28px;min-height:100svh}
+  #cover::before{content:"";position:absolute;inset:4% -14px auto;z-index:-1;height:360px;pointer-events:none;background:radial-gradient(circle at 20% 32%,rgba(255,255,255,.34) 1px,transparent 2px),radial-gradient(circle at 75% 58%,rgba(255,255,255,.28) 1px,transparent 2px);background-size:79px 91px,113px 103px}
+  .cv-badge{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.27)}
+  .cv-title{font-size:33px;letter-spacing:1.5px}
+  .cv-sub{color:#eee8ff}
+  .cv-art{width:min(245px,67vw);height:auto;display:block;margin:10px auto -5px;filter:drop-shadow(0 17px 30px rgba(37,23,105,.26))}
+  .cv-card{margin-top:10px;border:1px solid rgba(255,255,255,.4);box-shadow:0 20px 50px rgba(36,25,88,.18)}
+  .cv-note{line-height:1.7}
+  .cv-foot{color:#f6f2ff}
+  .gate-icon{width:54px;height:54px;border-radius:17px;margin:0 auto 12px;display:grid;place-items:center;background:#f0edff;color:#6c5ce7}
+  .gate-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .gate-title{font-size:22px;font-weight:800;margin-bottom:5px}
+  .gate-desc{font-size:13px;color:#736c86;margin-bottom:18px}
+  #gate{padding-top:16vh;text-align:center;min-height:90vh}
+  .gate-card{padding:27px 22px}
+  .gate-input{width:100%;padding:15px 16px;font-size:20px;letter-spacing:5px;text-align:center;border:1.5px solid #ded5f4;border-radius:14px;outline:none;background:#faf9ff;color:#32265d}
+  .gate-input:focus{border-color:#7964dd;box-shadow:0 0 0 3px rgba(121,100,221,.14)}
+  .gate-error{min-height:24px;margin:9px 0;font-size:12.5px;color:#b93c5b}
+  .gate-back{background:none;border:0;color:#7464b6;font-size:13px;padding:14px 20px;cursor:pointer}
+  @media(max-width:370px){.cv-title{font-size:30px}.cv-art{width:210px}}
+
 </style>
 </head>
 <body>
@@ -214,6 +238,15 @@
     <div class="cv-badge">职业深度版 · 基于多元智能理论</div>
     <div class="cv-title">天赋能力测试</div>
     <div class="cv-sub">找到你与生俱来的优势底色</div>
+    <svg class="cv-art" role="img" aria-label="抽象天赋星图：中心宝石与环绕的能力星点" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="talentHalo"><stop stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="talentGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4cc"/><stop offset=".5" stop-color="#e7d9ff"/><stop offset="1" stop-color="#a5a7ff"/></linearGradient></defs>
+      <circle cx="150" cy="135" r="126" fill="url(#talentHalo)"/>
+      <g fill="none" stroke="#e7dcff" stroke-width="1.2" opacity=".55"><ellipse cx="150" cy="141" rx="120" ry="59" transform="rotate(-24 150 141)"/><ellipse cx="150" cy="141" rx="112" ry="57" transform="rotate(37 150 141)"/><circle cx="150" cy="141" r="94" stroke-dasharray="3 9"/></g>
+      <g fill="#fff5d6"><circle cx="45" cy="102" r="5"/><circle cx="245" cy="77" r="4"/><circle cx="82" cy="223" r="4"/><circle cx="243" cy="219" r="5"/></g>
+      <g fill="#ffffff" opacity=".85"><circle cx="89" cy="57" r="3"/><circle cx="218" cy="30" r="3"/><circle cx="277" cy="141" r="3"/><circle cx="20" cy="189" r="3"/><circle cx="154" cy="255" r="3"/></g>
+      <g transform="translate(150 139)"><path d="M0 -67 48 -46 69 0 48 46 0 68 -48 46 -69 0 -48 -46Z" fill="url(#talentGem)" stroke="#fff" stroke-width="3"/><path d="M0 -67 0 68M-69 0H69M-48 -46 48 46M48 -46 -48 46" stroke="#fff" stroke-opacity=".57" fill="none"/><circle r="21" fill="#fff" fill-opacity=".92"/><path d="m0 -13 5 9 10 4-10 4-5 9-5-9-10-4 10-4Z" fill="#8571d2"/></g>
+      <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"><path d="m52 55 5 0m-2-3v6M255 173h8m-4-4v8M80 184h8m-4-4v8"/></g>
+    </svg>
     <div class="card cv-card">
       <div class="cv-meta"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3Z"/><path d="M16 3v5h4M8 12h8M8 16h6"/></svg></i>50 题 · 约 7 分钟</div>
       <div class="cv-note"><em aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></em><span>答案只保存在你自己的手机里，不会上传到任何服务器；没有对错之分，凭第一直觉作答即可。</span></div>
@@ -221,6 +254,22 @@
       <button class="btn ghost" id="btnResume">继续上次的进度</button>
     </div>
     <div class="cv-foot">测试结果仅供自我探索参考</div>
+  </section>
+
+  <!-- ============ 测试前密码验证 ============ -->
+  <section id="gate" hidden>
+    <div class="card gate-card fade">
+      <div class="gate-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+      <div class="gate-title">请输入体验密码</div>
+      <div class="gate-desc">验证成功后，即可开始你的天赋探索</div>
+      <form id="gateForm">
+        <label for="gatePassword" style="position:absolute;left:-9999px">六位体验密码</label>
+        <input class="gate-input" id="gatePassword" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="输入 6 位密码" required>
+        <div class="gate-error" id="gateError" role="status" aria-live="polite"></div>
+        <button type="submit" class="btn">验证并进入测试</button>
+      </form>
+      <button type="button" class="gate-back" id="gateBack">返回首页</button>
+    </div>
   </section>
 
   <!-- ============ 答题 ============ -->
@@ -597,16 +646,36 @@ function initCover(){
         answers = saved.answers;
         const firstNull = saved.answers.findIndex(v=>v===null);
         qIdx = firstNull === -1 ? QUESTIONS.length-1 : firstNull;
-        showQuiz();
+        showGate();
       };
     }
   }catch(e){}
-  $('btnStart').onclick = () => { answers.fill(null); qIdx=0; showQuiz(); };
+  $('btnStart').onclick = () => { answers.fill(null); qIdx=0; showGate(); };
 }
+
+/* ---------- 轻量体验验证（纯前端校验，不是安全付费鉴权） ---------- */
+const ACCESS_CODE = '996633';
+function showGate(){
+  $('cover').hidden=true; $('quiz').hidden=true; $('result').hidden=true; $('gate').hidden=false;
+  $('gatePassword').value=''; $('gateError').textContent='';
+  window.scrollTo(0,0);
+  $('gatePassword').focus();
+}
+$('gateForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  if($('gatePassword').value.trim() !== ACCESS_CODE){
+    $('gateError').textContent='密码不正确，请重新输入';
+    $('gatePassword').select();
+    return;
+  }
+  $('gate').hidden=true;
+  showQuiz();
+});
+$('gateBack').onclick=()=>{ $('gate').hidden=true; $('cover').hidden=false; window.scrollTo(0,0); };
 
 /* ---------- 答题 ---------- */
 function showQuiz(){
-  $('cover').hidden = true; $('result').hidden = true; $('quiz').hidden = false;
+  $('cover').hidden = true; $('gate').hidden=true; $('result').hidden = true; $('quiz').hidden = false;
   window.scrollTo(0,0);
   renderQ();
 }
@@ -890,10 +959,7 @@ function saveCard(){
 
 /* ---------- 启动 ---------- */
 initCover();
-if(new URLSearchParams(location.search).get('debug')==='1'){
-  answers = answers.map(()=>1+Math.floor(Math.random()*4));
-  finish();
-}
+/* 公开版本移除原有 ?debug=1 免验证进入结果的入口 */
 </script>
 </body>
 </html>
