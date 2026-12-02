@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="天赋能力测试 · 职业深度版：10维天赋图谱 + 核心优势深度解读 + 职业发展指南">
 <title>天赋能力测试 · 职业深度版</title>
 <style>
   :root{
-    --p1:#6c5ce7; --p2:#7b68ee; --p3:#9b8cff;
-    --bg1:#7b6cef; --bg2:#b9aef5; --bg3:#efeef8;
-    --ink:#1a1a1a; --sub:#999999; --line:#ece7f8;
-    --orange:#f5a623; --orange-t:#e8722d; --green:#27ae60; --blue:#3b6fe0;
-    --lv1:#e8722d; --lv2:#6c5ce7; --lv3:#b0b0b8;
+    --p1:#236354; --p2:#347a67; --p3:#73a995;
+    --bg1:#295b4d; --bg2:#628774; --bg3:#779581;
+    --ink:#233b32; --sub:#52675a; --line:#dce6dc;
+    --orange:#a95e38; --orange-t:#a95e38; --green:#27ae60; --blue:#365f6d;
+    --lv1:#a95e38; --lv2:#236354; --lv3:#b0b0b8;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   [hidden]{display:none !important}
@@ -23,14 +23,14 @@
   }
   #app{max-width:462px;margin:0 auto;padding:0 14px}
   .card{background:#fff;border-radius:20px;padding:20px 17px;margin-bottom:14px;
-    box-shadow:0 10px 28px rgba(84,60,158,.10)}
+    box-shadow:0 10px 28px rgba(30,67,53,.10)}
   .fade{animation:fadein .45s ease both}
   @keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   .btn{display:block;width:100%;border:none;border-radius:16px;padding:15px;font-size:16.5px;font-weight:600;
     background:linear-gradient(135deg,var(--p2),var(--p1));color:#fff;cursor:pointer;
-    box-shadow:0 10px 22px rgba(108,92,231,.35)}
+    box-shadow:0 10px 22px rgba(35,99,84,.35)}
   .btn:active{transform:scale(.985)}
-  .btn.ghost{background:#f1edfc;color:var(--p1);box-shadow:none;font-weight:500}
+  .btn.ghost{background:#e8f1ea;color:var(--p1);box-shadow:none;font-weight:500}
 
   /* ---------- 区块标题（图标+标题+右侧小字） ---------- */
   .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
@@ -45,14 +45,14 @@
   #cover{text-align:center;padding-top:5vh;min-height:92vh;display:flex;flex-direction:column;justify-content:center}
   .cv-badge{display:inline-block;font-size:12px;color:#fff;background:rgba(255,255,255,.22);
     border:1px solid rgba(255,255,255,.45);padding:4px 14px;border-radius:999px;letter-spacing:2px;margin-bottom:18px}
-  .cv-title{font-size:34px;font-weight:800;color:#fff;letter-spacing:2px;text-shadow:0 4px 18px rgba(70,45,140,.35)}
-  .cv-sub{font-size:14px;color:#f0eaff;margin-top:8px;letter-spacing:1px}
+  .cv-title{font-size:34px;font-weight:800;color:#fff;letter-spacing:2px;text-shadow:0 4px 18px rgba(31,67,52,.35)}
+  .cv-sub{font-size:14px;color:#edf5ee;margin-top:8px;letter-spacing:1px}
   .cv-card{margin-top:24px;text-align:center}
-  .cv-meta{display:inline-flex;align-items:center;gap:7px;background:#f8f6fe;border:1px solid var(--line);
-    border-radius:999px;padding:9px 22px;font-size:13.5px;color:#5d5580;white-space:nowrap}
+  .cv-meta{display:inline-flex;align-items:center;gap:7px;background:#f0f5f0;border:1px solid var(--line);
+    border-radius:999px;padding:9px 22px;font-size:13.5px;color:#3a5a4e;white-space:nowrap}
   .cv-meta i{font-style:normal;width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;color:var(--p1)}
   .cv-meta i svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .cv-note em{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;color:#8a7fb6;margin-top:1px}
+  .cv-note em{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;color:#4c7666;margin-top:1px}
   .cv-note em svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .cv-note{font-size:11.5px;color:var(--sub);margin:14px 2px 16px;display:flex;gap:6px;align-items:flex-start;text-align:left}
   .cv-note em{font-style:normal;flex:none}
@@ -64,18 +64,18 @@
   .qbar{margin-bottom:16px}
   .qbar .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
   .qbar .t{font-size:13px;color:#fff;letter-spacing:1px;font-weight:600}
-  .qbar .n{font-size:12.5px;color:#f0eaff}
+  .qbar .n{font-size:12.5px;color:#edf5ee}
   .track{height:8px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
   .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd88a,#ffb15c);transition:width .25s}
   .qcard{min-height:318px;display:flex;flex-direction:column}
   .qidx{font-size:12px;color:var(--p1);font-weight:700;letter-spacing:2px;margin-bottom:8px}
   .qtext{font-size:20.5px;font-weight:700;line-height:1.55;margin-bottom:auto;padding-bottom:18px}
   .opts{display:flex;flex-direction:column;gap:10px}
-  .opt{border:1.6px solid #e9e3f7;background:#faf9ff;border-radius:15px;padding:14px 15px;font-size:15.5px;
+  .opt{border:1.6px solid #dae7df;background:#f7faf6;border-radius:15px;padding:14px 15px;font-size:15.5px;
     color:var(--ink);cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:.15s}
-  .opt i{font-style:normal;width:26px;height:26px;border-radius:9px;background:#f0ebfb;color:var(--p1);
+  .opt i{font-style:normal;width:26px;height:26px;border-radius:9px;background:#e8f1ea;color:var(--p1);
     font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-  .opt.sel{border-color:var(--p1);background:#f3eeff;box-shadow:0 4px 14px rgba(108,92,231,.18)}
+  .opt.sel{border-color:var(--p1);background:#e7f1eb;box-shadow:0 4px 14px rgba(35,99,84,.18)}
   .opt.sel i{background:var(--p1);color:#fff}
   .qback{margin-top:14px;text-align:center}
   .qback button{background:none;border:none;color:rgba(255,255,255,.85);font-size:13px;cursor:pointer;padding:6px 18px}
@@ -83,7 +83,7 @@
 
   /* ---------- 报告头部 ---------- */
   .rp-head{text-align:center;padding:26px 0 18px}
-  .rp-head h1{font-size:26px;font-weight:800;color:#fff;letter-spacing:2px;text-shadow:0 4px 16px rgba(70,45,140,.35)}
+  .rp-head h1{font-size:26px;font-weight:800;color:#fff;letter-spacing:2px;text-shadow:0 4px 16px rgba(31,67,52,.35)}
   .rp-head .pills{margin-top:12px;display:flex;justify-content:center;gap:10px}
   .rp-head .pills span{font-size:12px;color:#fff;border:1px solid rgba(255,255,255,.55);
     border-radius:999px;padding:4px 14px;letter-spacing:1px}
@@ -113,7 +113,7 @@
   .dimrow .lt{width:27px;height:27px;border-radius:8px;background:var(--p1);color:#fff;font-weight:700;
     font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
   .dimrow .nm{font-size:14.5px;font-weight:600;width:74px;flex:none}
-  .dimrow .bar{flex:1;height:9px;border-radius:99px;background:#e9e5fa;overflow:hidden}
+  .dimrow .bar{flex:1;height:9px;border-radius:99px;background:#dce9df;overflow:hidden}
   .dimrow .bar i{display:block;height:100%;border-radius:99px;background:var(--p1)}
   .dimrow .sc{width:30px;text-align:right;font-size:14.5px;font-weight:700;flex:none}
   .dimrow .lv{width:60px;text-align:center;font-size:12.5px;font-weight:600;flex:none}
@@ -178,25 +178,25 @@
 
   /* ---------- 行动计划 ---------- */
   .plan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .plan .col{background:#f8f6fe;border-radius:15px;padding:12px 10px}
+  .plan .col{background:#f0f5f0;border-radius:15px;padding:12px 10px}
   .plan .col h4{font-size:12.5px;text-align:center;margin-bottom:3px}
   .plan .col p{font-size:9.5px;color:var(--sub);text-align:center;margin-bottom:9px}
   .plan li{list-style:none;font-size:11.3px;color:#55506e;background:#fff;border-radius:10px;
     padding:7px 8px;margin-bottom:7px;line-height:1.55;display:flex;gap:5px}
   .plan li em{font-style:normal;color:#57b98a;flex:none;font-weight:700}
-  .foot{font-size:10.5px;color:rgba(70,55,120,.55);text-align:center;line-height:1.8;margin-top:4px;letter-spacing:.5px}
+  .foot{font-size:10.5px;color:rgba(37,75,63,.55);text-align:center;line-height:1.8;margin-top:4px;letter-spacing:.5px}
   .rbtns{display:flex;gap:10px;margin:6px 0 4px}
   .rbtns .btn{flex:1}
   .rbtns .btn.ghost{flex:0 0 118px}
 
   /* ---------- 保存弹层 ---------- */
-  #saveModal{position:fixed;inset:0;background:rgba(30,20,60,.72);z-index:50;display:none;
+  #saveModal{position:fixed;inset:0;background:rgba(24,53,45,.72);z-index:50;display:none;
     align-items:center;justify-content:center;padding:24px}
   #saveModal.show{display:flex}
   .sm-box{background:#fff;border-radius:20px;padding:16px;max-width:330px;width:100%;text-align:center}
   .sm-box img{width:100%;border-radius:14px;display:block}
   .sm-box p{font-size:12.5px;color:var(--sub);margin:11px 0}
-  .sm-box button{border:none;background:#f1edfc;color:var(--p1);border-radius:12px;padding:10px 26px;
+  .sm-box button{border:none;background:#e8f1ea;color:var(--p1);border-radius:12px;padding:10px 26px;
     font-size:14px;font-weight:600;cursor:pointer}
   @media (max-width:375px){
     .qtext{font-size:19px}.hero-l h2{font-size:20px}
@@ -205,28 +205,39 @@
     .cc .nm{font-size:13.5px}.cc .ctags span{font-size:10.5px}
   }
 
-  /* 2026 视觉升级：低饱和星空、能力星图、统一线性图标 */
-  body{background:radial-gradient(ellipse at 50% -15%,rgba(180,161,255,.65),transparent 47%),linear-gradient(165deg,#413b88 0%,#7164ba 42%,#b9a9df 76%,#eee9f7 100%);background-attachment:fixed}
-  #cover{position:relative;isolation:isolate;padding-top:28px;min-height:100svh}
-  #cover::before{content:"";position:absolute;inset:4% -14px auto;z-index:-1;height:360px;pointer-events:none;background:radial-gradient(circle at 20% 32%,rgba(255,255,255,.34) 1px,transparent 2px),radial-gradient(circle at 75% 58%,rgba(255,255,255,.28) 1px,transparent 2px);background-size:79px 91px,113px 103px}
-  .cv-badge{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.27)}
-  .cv-title{font-size:33px;letter-spacing:1.5px}
-  .cv-sub{color:#eee8ff}
-  .cv-art{width:min(245px,67vw);height:auto;display:block;margin:10px auto -5px;filter:drop-shadow(0 17px 30px rgba(37,23,105,.26))}
-  .cv-card{margin-top:10px;border:1px solid rgba(255,255,255,.4);box-shadow:0 20px 50px rgba(36,25,88,.18)}
-  .cv-note{line-height:1.7}
-  .cv-foot{color:#f6f2ff}
-  .gate-icon{width:54px;height:54px;border-radius:17px;margin:0 auto 12px;display:grid;place-items:center;background:#f0edff;color:#6c5ce7}
+  body{
+    background-color:#f0eee3;
+    background-image:repeating-linear-gradient(0deg,transparent 0 32px,#1949420c 32px 33px),
+      repeating-linear-gradient(90deg,transparent 0 32px,#1949420c 32px 33px);
+  }
+  #app{max-width:480px;padding:0 18px}
+  #cover{align-items:flex-start;text-align:left;min-height:100svh;padding:clamp(30px,7vh,74px) 0 22px}
+  .cv-badge{color:#24544a;background:#e0ebe0;border:1px solid #bfd1c2;letter-spacing:.06em;margin-bottom:16px}
+  .cv-title{font:800 clamp(34px,9vw,46px)/1.15 "Noto Serif CJK SC","Songti SC","SimSun",serif;color:#193b32;letter-spacing:.035em;text-shadow:none}
+  .cv-sub{color:#51665a;letter-spacing:.04em;margin-top:11px}
+  .cv-art{width:100%;display:block;aspect-ratio:1.75;object-fit:cover;margin:22px 0 0;border-radius:18px 18px 4px 4px;background:#dce8d9}
+  .cv-card{width:100%;margin-top:10px;text-align:left;padding:17px 18px}
+  .cv-meta{padding:6px 12px;color:#276455;background:#edf3eb;border-color:#d7e3d6}
+  .cv-note{font-size:13px;line-height:1.65;color:#51665a}
+  .cv-foot{margin:2px 0 0;color:#52675a}
+  .gate-icon{width:58px;height:58px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:#e4efe4;color:#235b4e}
   .gate-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .gate-title{font-size:22px;font-weight:800;margin-bottom:5px}
-  .gate-desc{font-size:13px;color:#736c86;margin-bottom:18px}
+  .gate-desc{font-size:13px;color:#526c60;margin-bottom:18px}
   #gate{padding-top:16vh;text-align:center;min-height:90vh}
   .gate-card{padding:27px 22px}
-  .gate-input{width:100%;padding:15px 16px;font-size:20px;letter-spacing:5px;text-align:center;border:1.5px solid #ded5f4;border-radius:14px;outline:none;background:#faf9ff;color:#32265d}
-  .gate-input:focus{border-color:#7964dd;box-shadow:0 0 0 3px rgba(121,100,221,.14)}
+  .gate-input{width:100%;padding:15px 16px;font-size:20px;letter-spacing:5px;text-align:center;border:1.5px solid #bbcfc2;border-radius:14px;outline:none;background:#f7faf6;color:#203d33}
+  .gate-input:focus{border-color:#397664;box-shadow:0 0 0 3px rgba(57,118,100,.14)}
   .gate-error{min-height:24px;margin:9px 0;font-size:12.5px;color:#b93c5b}
-  .gate-back{background:none;border:0;color:#7464b6;font-size:13px;padding:14px 20px;cursor:pointer}
-  @media(max-width:370px){.cv-title{font-size:30px}.cv-art{width:210px}}
+  .gate-back{background:none;border:0;color:#306c59;font-size:13px;padding:14px 20px;cursor:pointer}
+  .qbar .t,.qbar .n,.qback button,.qhint{color:#284b3e}
+  .track{background:#d5e3d8}
+  .fill{background:#a95e38}
+  .rp-head h1{color:#193b32;text-shadow:none}
+  .rp-head .pills span{color:#284b3e;border-color:#aebfb2}
+  .sec-head .ic svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+  .gate-title,.cv-title{font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif}
+  @media(prefers-reduced-motion:reduce){.fade{animation:none}}
 
 </style>
 </head>
@@ -238,18 +249,10 @@
     <div class="cv-badge">职业深度版 · 基于多元智能理论</div>
     <div class="cv-title">天赋能力测试</div>
     <div class="cv-sub">找到你与生俱来的优势底色</div>
-    <svg class="cv-art" role="img" aria-label="抽象天赋星图：中心宝石与环绕的能力星点" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
-      <defs><radialGradient id="talentHalo"><stop stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="talentGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4cc"/><stop offset=".5" stop-color="#e7d9ff"/><stop offset="1" stop-color="#a5a7ff"/></linearGradient></defs>
-      <circle cx="150" cy="135" r="126" fill="url(#talentHalo)"/>
-      <g fill="none" stroke="#e7dcff" stroke-width="1.2" opacity=".55"><ellipse cx="150" cy="141" rx="120" ry="59" transform="rotate(-24 150 141)"/><ellipse cx="150" cy="141" rx="112" ry="57" transform="rotate(37 150 141)"/><circle cx="150" cy="141" r="94" stroke-dasharray="3 9"/></g>
-      <g fill="#fff5d6"><circle cx="45" cy="102" r="5"/><circle cx="245" cy="77" r="4"/><circle cx="82" cy="223" r="4"/><circle cx="243" cy="219" r="5"/></g>
-      <g fill="#ffffff" opacity=".85"><circle cx="89" cy="57" r="3"/><circle cx="218" cy="30" r="3"/><circle cx="277" cy="141" r="3"/><circle cx="20" cy="189" r="3"/><circle cx="154" cy="255" r="3"/></g>
-      <g transform="translate(150 139)"><path d="M0 -67 48 -46 69 0 48 46 0 68 -48 46 -69 0 -48 -46Z" fill="url(#talentGem)" stroke="#fff" stroke-width="3"/><path d="M0 -67 0 68M-69 0H69M-48 -46 48 46M48 -46 -48 46" stroke="#fff" stroke-opacity=".57" fill="none"/><circle r="21" fill="#fff" fill-opacity=".92"/><path d="m0 -13 5 9 10 4-10 4-5 9-5-9-10-4 10-4Z" fill="#8571d2"/></g>
-      <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"><path d="m52 55 5 0m-2-3v6M255 173h8m-4-4v8M80 184h8m-4-4v8"/></g>
-    </svg>
+    <img class="cv-art" src="./mountain-trail.webp" width="900" height="600" alt="纸艺插画，赭色山径穿过青绿色山岭，通向朝阳">
     <div class="card cv-card">
-      <div class="cv-meta"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3Z"/><path d="M16 3v5h4M8 12h8M8 16h6"/></svg></i>50 题 · 约 7 分钟</div>
-      <div class="cv-note"><em aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></em><span>答案只保存在你自己的手机里，不会上传到任何服务器；没有对错之分，凭第一直觉作答即可。</span></div>
+      <div class="cv-meta"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v15H7zM10 4h4v3h-4zM10 11h4m-4 4h4"/></svg></i>50 题 · 约 7 分钟</div>
+      <div class="cv-note"><em aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4 3 7 7 10 4-3 7-6 7-10V6zM9 12l2 2 4-4"/></svg></em><span>答案只保存在你自己的手机里，不会上传到任何服务器；没有对错之分，凭第一直觉作答即可。</span></div>
       <button class="btn" id="btnStart">开始测试</button>
       <button class="btn ghost" id="btnResume">继续上次的进度</button>
     </div>
@@ -259,7 +262,7 @@
   <!-- ============ 测试前密码验证 ============ -->
   <section id="gate" hidden>
     <div class="card gate-card fade">
-      <div class="gate-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+      <div class="gate-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11v16H5zM16 12h5m-2-2 2 2-2 2M12 13h.01"/></svg></div>
       <div class="gate-title">请输入体验密码</div>
       <div class="gate-desc">验证成功后，即可开始你的天赋探索</div>
       <form id="gateForm">
@@ -766,7 +769,7 @@ function finish(){
   </div>`);
 
   /* 天赋能力图谱 */
-  html.push(`<div class="card fade"><div class="sec-head"><div class="ic p">▦</div><b>天赋能力图谱</b><span>10维度全景展示</span></div>
+  html.push(`<div class="card fade"><div class="sec-head"><div class="ic p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 6-3 9H7L4 9zM12 3v9m8-3-8 3m5 6-5-6m-5 6 5-6M4 9l8 3"/></svg></div><b>天赋能力图谱</b><span>10维度全景展示</span></div>
     <div class="radar-wrap">${radarSVG(S.raw)}</div>
     <div class="legend">
       <span><s style="background:var(--p1)"></s>16-20 非常擅长</span>
@@ -776,7 +779,7 @@ function finish(){
   </div>`);
 
   /* 各项天赋详情 */
-  html.push(`<div class="card fade"><div class="sec-head"><div class="ic p">☰</div><b>各项天赋详情</b><span>满分 20</span></div>`);
+  html.push(`<div class="card fade"><div class="sec-head"><div class="ic p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h13M7 12h13M7 18h13M4 6h.01M4 12h.01M4 18h.01"/></svg></div><b>各项天赋详情</b><span>满分 20</span></div>`);
   DIM_KEYS.forEach(k=>{
     const lv = LEVEL(S.raw[k]);
     html.push(`<div class="dimrow">
@@ -788,7 +791,7 @@ function finish(){
   html.push('</div>');
 
   /* 天赋类型解读 */
-  html.push(`<div class="card fade"><div class="sec-head"><div class="ic p">✚</div><b>天赋类型解读</b><span>你的优势组合</span></div>
+  html.push(`<div class="card fade"><div class="sec-head"><div class="ic p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></svg></div><b>天赋类型解读</b><span>你的优势组合</span></div>
     <div class="type-name">${type.emoji} ${type.name}</div>
     <div class="type-tags">${[t1,t2,t3].map(k=>`<span>${DIMS[k].emoji} ${DIMS[k].name}</span>`).join('')}</div>
     <div class="type-concl">你以${DIMS[t1].name}天赋为核心，${DIMS[t2].name}与${DIMS[t3].name}天赋为两翼，组合独特</div>
@@ -803,7 +806,7 @@ function finish(){
   [[t1,'你的第一天赋'],[t2,'你的第二天赋']].forEach(([k,right])=>{
     const dd = DIM_DEEP[k];
     const lv = LEVEL(S.raw[k]);
-    html.push(`<div class="card fade"><div class="sec-head"><div class="ic g">⛰</div><b>核心优势深度解读</b><span>${right}</span></div>
+    html.push(`<div class="card fade"><div class="sec-head"><div class="ic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 10 6l4 7 3-4 4 10zM8 10l2 2 2-2"/></svg></div><b>核心优势深度解读</b><span>${right}</span></div>
       <div class="dd-row">
         <div class="em">${DIMS[k].emoji}</div>
         <div class="r"><b>${DIMS[k].name}天赋</b>
@@ -814,7 +817,7 @@ function finish(){
       <div class="type-body" style="margin-top:12px">${dd.desc}</div>
       <div class="sub"><div class="sic p">✦</div>你可能的优势</div>
       <ul class="dotlist">${dd.traits.map(x=>`<li>${x}</li>`).join('')}</ul>
-      <div class="sub"><div class="sic p" style="background:#5d5580">💼</div>职场最佳应用场景</div>
+      <div class="sub"><div class="sic p" style="background:#3a5a4e">💼</div>职场最佳应用场景</div>
       <div class="chips">${dd.scenes.map(x=>`<span>${x}</span>`).join('')}</div>
       <div class="sub"><div class="sic o" style="background:#ffc93c;color:#7a5b00">!</div>需要注意的陷阱</div>
       <div class="warn-card">${dd.pitfalls.map(x=>`<li><em>●</em><span>${x}</span></li>`).join('')}</div>
@@ -827,12 +830,12 @@ function finish(){
   });
 
   /* 职业发展指南 */
-  html.push(`<div class="card fade"><div class="sec-head"><div class="ic b">💼</div><b>职业发展指南</b><span>基于天赋的职业匹配</span></div>
+  html.push(`<div class="card fade"><div class="sec-head"><div class="ic b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V4h6v4M4 12c5 4 11 4 16 0"/></svg></div><b>职业发展指南</b><span>基于天赋的职业匹配</span></div>
     <div class="hcard">
       <div class="hc-t">你的霍兰德职业代码：<b>${S.hCode.join('')}</b></div>
       <div class="hc-d">${S.hCode.map(L=>`${L} ${HOLLAND[L].n}（${HOLLAND[L].d}）`).join('；')}</div>
     </div>
-    <div class="sub" style="margin-top:0"><div class="sic" style="background:#5d5580">💼</div>推荐职业方向<span style="margin-left:auto;font-size:12px;color:var(--sub);font-weight:400">6个</span></div>
+    <div class="sub" style="margin-top:0"><div class="sic" style="background:#3a5a4e">💼</div>推荐职业方向<span style="margin-left:auto;font-size:12px;color:var(--sub);font-weight:400">6个</span></div>
     <div class="career-grid">`);
   S.careers.forEach((c,i)=>{
     const tags = Object.keys(c.w).sort((a,b)=>c.w[b]-c.w[a]).slice(0,2)
@@ -849,7 +852,7 @@ function finish(){
 
   /* 行动计划 */
   const act = ACTIONS[t1];
-  html.push(`<div class="card fade"><div class="sec-head"><div class="ic o">🗓️</div><b>行动计划</b><span>分阶段成长路径</span></div>
+  html.push(`<div class="card fade"><div class="sec-head"><div class="ic o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM8 4v4m8-4v4M4 10h16m-13 5 3 2 5-4"/></svg></div><b>行动计划</b><span>分阶段成长路径</span></div>
     <div class="type-body" style="font-size:13px;margin-bottom:13px">基于你的主导天赋（${DIMS[t1].name}），建议按下面的节奏把优势变现：</div>
     <div class="plan">
       <div class="col"><h4>🌱 短期</h4><p>1-3 个月</p>${act.short.map(x=>`<li><em>✓</em><span>${x}</span></li>`).join('')}</div>
@@ -876,17 +879,17 @@ function radarSVG(raw){
   let s = `<svg width="320" height="322" viewBox="0 0 320 322" style="max-width:100%">`;
   [0.25,0.5,0.75,1].forEach(f=>{
     const ps = DIM_KEYS.map((_,i)=>pt(i,R*f).map(v=>v.toFixed(1)).join(',')).join(' ');
-    s += `<polygon points="${ps}" fill="none" stroke="#e9e3f7" stroke-width="1"/>`;
+    s += `<polygon points="${ps}" fill="none" stroke="#dae7df" stroke-width="1"/>`;
   });
   DIM_KEYS.forEach((k,i)=>{
     const [x,y]=pt(i,R);
     s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#eee9fa" stroke-width="1"/>`;
   });
   const poly = DIM_KEYS.map((k,i)=>pt(i,R*Math.min(1,raw[k]/20)).map(v=>v.toFixed(1)).join(',')).join(' ');
-  s += `<polygon points="${poly}" fill="rgba(108,92,231,.28)" stroke="#6c5ce7" stroke-width="2" stroke-linejoin="round"/>`;
+  s += `<polygon points="${poly}" fill="rgba(35,99,84,.28)" stroke="#236354" stroke-width="2" stroke-linejoin="round"/>`;
   DIM_KEYS.forEach((k,i)=>{
     const [x,y]=pt(i,R*Math.min(1,raw[k]/20));
-    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#6c5ce7"/>`;
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#236354"/>`;
     const [lx,ly]=pt(i,R+24);
     const anchor = lx>cx+6?'start':(lx<cx-6?'end':'middle');
     s += `<text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" fill="#8a83a3">${k}(${raw[k]}分)</text>`;
@@ -903,7 +906,7 @@ function saveCard(){
   const cv = document.createElement('canvas'); cv.width=W; cv.height=H;
   const g = cv.getContext('2d');
   const grad = g.createLinearGradient(0,0,W,H);
-  grad.addColorStop(0,'#7b6cef'); grad.addColorStop(.55,'#b9aef5'); grad.addColorStop(1,'#efeef8');
+  grad.addColorStop(0,'#295b4d'); grad.addColorStop(.55,'#628774'); grad.addColorStop(1,'#779581');
   g.fillStyle=grad; g.fillRect(0,0,W,H);
   g.fillStyle='rgba(255,255,255,.10)';
   g.beginPath(); g.arc(650,120,190,0,7); g.fill();
@@ -915,7 +918,7 @@ function saveCard(){
   g.fillText('天 赋 能 力 测 试 报 告', W/2, 88);
   g.font='400 22px "PingFang SC",sans-serif'; g.fillStyle='rgba(255,255,255,.8)';
   g.fillText('职业深度版 · 基于多元智能理论', W/2, 124);
-  g.fillStyle='#6c5ce7'; g.font='800 72px "PingFang SC","Microsoft YaHei",sans-serif';
+  g.fillStyle='#236354'; g.font='800 72px "PingFang SC","Microsoft YaHei",sans-serif';
   g.fillText(type.name, W/2, 290);
   g.fillStyle='#a8672f'; g.font='500 27px "PingFang SC",sans-serif';
   g.fillText('「 '+type.emoji+' '+DIMS[t1].name+'天赋主导 」', W/2, 344);
@@ -923,10 +926,10 @@ function saveCard(){
   g.strokeStyle='#edebfa'; g.lineWidth=15;
   g.beginPath(); g.arc(cx,cy,r,0,7); g.stroke();
   const lg=g.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
-  lg.addColorStop(0,'#9b8cff'); lg.addColorStop(1,'#6c5ce7');
+  lg.addColorStop(0,'#73a995'); lg.addColorStop(1,'#236354');
   g.strokeStyle=lg; g.lineCap='round';
   g.beginPath(); g.arc(cx,cy,r,-Math.PI/2,-Math.PI/2 + S.avgPct*2*Math.PI); g.stroke();
-  g.fillStyle='#6c5ce7'; g.font='800 58px "PingFang SC",sans-serif';
+  g.fillStyle='#236354'; g.font='800 58px "PingFang SC",sans-serif';
   g.fillText(String(Math.round(S.avgPct*100)), cx, cy+12);
   g.fillStyle='#999'; g.font='400 20px "PingFang SC",sans-serif';
   g.fillText('综合天赋指数', cx, cy+48);
@@ -934,19 +937,19 @@ function saveCard(){
   const bx=110, bw=W-220, by0=660, bh=44;
   rows.forEach((k,i)=>{
     const y = by0 + i*(bh+26);
-    g.textAlign='left'; g.fillStyle='#1a1a1a';
+    g.textAlign='left'; g.fillStyle='#233b32';
     g.font='600 24px "PingFang SC",sans-serif';
     g.fillText(DIMS[k].emoji+' '+DIMS[k].name, bx, y+18);
-    g.fillStyle='#e9e5fa'; g.beginPath(); g.roundRect(bx, y+30, bw, 12, 6); g.fill();
-    g.fillStyle='#6c5ce7'; g.beginPath(); g.roundRect(bx, y+30, Math.max(14,bw*S.raw[k]/20), 12, 6); g.fill();
+    g.fillStyle='#dce9df'; g.beginPath(); g.roundRect(bx, y+30, bw, 12, 6); g.fill();
+    g.fillStyle='#236354'; g.beginPath(); g.roundRect(bx, y+30, Math.max(14,bw*S.raw[k]/20), 12, 6); g.fill();
     const lv = LEVEL(S.raw[k]);
-    g.textAlign='right'; g.fillStyle='#5d5580'; g.font='700 22px "PingFang SC",sans-serif';
+    g.textAlign='right'; g.fillStyle='#3a5a4e'; g.font='700 22px "PingFang SC",sans-serif';
     g.fillText(S.raw[k]+'分 · '+lv.t, bx+bw, y+18);
   });
-  g.textAlign='center'; g.fillStyle='rgba(70,55,120,.75)';
+  g.textAlign='center'; g.fillStyle='rgba(37,75,63,.75)';
   g.font='400 22px "PingFang SC",sans-serif';
   g.fillText('霍兰德代码 '+S.hCode.join('')+' ｜ 你的天赋底色，值得被看见', W/2, H-128);
-  g.fillStyle='rgba(70,55,120,.55)'; g.font='400 20px "PingFang SC",sans-serif';
+  g.fillStyle='rgba(37,75,63,.55)'; g.font='400 20px "PingFang SC",sans-serif';
   g.fillText('© '+CONFIG.brand+' · '+new Date().toLocaleDateString('zh-CN'), W/2, H-92);
   const url = cv.toDataURL('image/png');
   $('saveImg').src = url;
